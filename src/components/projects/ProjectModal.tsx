@@ -115,6 +115,17 @@ export function ProjectModal({
             </div>
 
             <div className="flex items-center gap-2">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#006BFF]/35 bg-[#05122a] px-3 py-1.5 font-mono text-xs text-[#00CFFF] transition-colors hover:border-[#00CFFF] hover:text-white"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
               <Link
                 href={`/projects/${project.slug}`}
                 onClick={() => dialogRef.current?.close()}

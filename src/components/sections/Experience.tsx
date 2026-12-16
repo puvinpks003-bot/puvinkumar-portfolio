@@ -54,7 +54,7 @@ export function Experience() {
 
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
-          index="03"
+          index="02"
           eyebrow="Experience Timeline"
           title="4 years 10 months of production Django engineering."
           description="Select any chapter in the timeline to inspect role scope, technical focus, and production stack."

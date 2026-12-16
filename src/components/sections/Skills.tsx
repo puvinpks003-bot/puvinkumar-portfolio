@@ -4,32 +4,34 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SKILL_CATEGORIES, SKILLS } from "@/data/portfolio";
+import { SKILL_GROUPS } from "@/data/skills";
 import { useSmoothScroll } from "@/components/providers/LenisProvider";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type CategoryFilter = (typeof SKILL_CATEGORIES)[number];
+const CATEGORY_TABS = ["All", ...SKILL_GROUPS.map((g) => g.category)] as const;
+type TabName = (typeof CATEGORY_TABS)[number];
 
 export function Skills() {
   const { reducedMotion } = useSmoothScroll();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All");
+  const [selectedTab, setSelectedTab] = useState<TabName>("All");
   const sectionRef = useRef<HTMLElement>(null);
 
-  const visibleSkills =
-    selectedCategory === "All"
-      ? SKILLS
-      : SKILLS.filter((skill) => skill.category === selectedCategory);
+  const visibleGroups =
+    selectedTab === "All"
+      ? SKILL_GROUPS
+      : SKILL_GROUPS.filter((g) => g.category === selectedTab);
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-skills-grid]", {
+      gsap.from("[data-skills-domain]", {
         y: 22,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.65,
+        stagger: 0.07,
         ease: "power3.out",
         clearProps: "transform",
         scrollTrigger: {
@@ -49,72 +51,80 @@ export function Skills() {
 
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
-          index="02"
+          index="03"
           eyebrow="Technical Stack"
-          title="Core technologies & engineering capabilities."
-          description="A production-tested toolkit spanning Python backends, relational and document databases, data pipelines, and cloud tooling."
+          title="Skills organized across the full engineering stack."
+          description="Backend architectures, modern web and mobile interfaces, databases, cloud deployment, and developer tooling."
         />
 
-        {/* Category Tabs */}
+        {/* Domain Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filter skills by domain"
+          aria-label="Filter skills by engineering category"
           className="mb-10 flex flex-wrap gap-2"
         >
-          {SKILL_CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
+          {CATEGORY_TABS.map((tab) => {
+            const active = selectedTab === tab;
             return (
               <button
-                key={category}
+                key={tab}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setSelectedTab(tab)}
                 className={`relative min-h-[42px] rounded-xl border px-4 py-2 font-mono text-xs tracking-wide transition-colors ${
                   active
-                    ? "border-blue-400/50 text-white"
-                    : "border-white/10 bg-[#0b0c10] text-zinc-400 hover:border-white/25 hover:text-zinc-200"
+                    ? "border-[#00CFFF]/60 text-white"
+                    : "border-[#006BFF]/25 bg-[#05122a]/70 text-[#AABBD5] hover:border-[#00CFFF]/40 hover:text-white"
                 }`}
               >
                 {active && (
                   <motion.span
-                    layoutId="skill-filter-pill"
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-blue-600/25 to-violet-600/25"
+                    layoutId="skill-domain-pill"
+                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-[#006BFF]/35 to-[#00CFFF]/25"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
-                {category}
+                {tab}
               </button>
             );
           })}
         </div>
 
-        {/* Skills Matrix */}
-        <div
-          data-skills-grid
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {visibleSkills.map((skill, idx) => (
-            <motion.div
-              key={skill.name}
+        {/* Organized 6-Domain Grid */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visibleGroups.map((group) => (
+            <motion.article
+              key={group.category}
+              data-skills-domain
               layout={!reducedMotion}
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
-              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0c10] p-5 transition-colors hover:border-blue-400/40 hover:bg-[#0f1119]"
+              className="flex flex-col justify-between rounded-3xl border border-[#006BFF]/30 bg-[#05122a]/75 p-6 backdrop-blur-md transition-colors hover:border-[#00CFFF]/50"
             >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-lg font-semibold text-white transition-colors group-hover:text-blue-300">
-                  {skill.name}
+              <div>
+                <h3 className="font-display text-xl font-bold text-white">
+                  {group.category}
                 </h3>
-                <span className="rounded-md border border-white/8 bg-white/4 px-2 py-0.5 font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
-                  {skill.category.split(" ")[0]}
-                </span>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#AABBD5]">
+                  {group.description}
+                </p>
+
+                <ul className="mt-5 space-y-3">
+                  {group.items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="rounded-xl border border-white/8 bg-[#020817]/75 px-3.5 py-2.5"
+                    >
+                      <p className="font-mono text-xs font-semibold text-[#00CFFF]">
+                        {item.name}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#AABBD5]">
+                        {item.detail}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                {skill.summary}
-              </p>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

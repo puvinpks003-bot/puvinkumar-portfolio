@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { LenisProvider } from "@/components/providers/LenisProvider";
+import { AvatarProvider } from "@/components/providers/AvatarProvider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -25,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#020817",
   colorScheme: "dark",
 };
 
@@ -77,14 +78,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#050507] text-[#f4f6fb] selection:bg-blue-500/30 selection:text-blue-100">
+      <body className="min-h-full bg-[#020817] text-white selection:bg-[#006BFF]/35 selection:text-white">
         <a
           href="#main-content"
-          className="visually-hidden fixed top-4 left-4 z-[100] rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
+          className="visually-hidden fixed top-4 left-4 z-[100] rounded-lg bg-[#006BFF] px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
         >
           Skip to main content
         </a>
-        <LenisProvider>{children}</LenisProvider>
+        <LenisProvider>
+          <AvatarProvider>{children}</AvatarProvider>
+        </LenisProvider>
       </body>
     </html>
   );

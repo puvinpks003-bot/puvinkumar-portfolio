@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Layers } from "lucide-react";
 import { PERSONAL_INFO, PROJECTS } from "@/data/portfolio";
-import { Navbar } from "@/components/layout/Navbar";
+import { Header } from "@/components/Header/Header";
 
 export async function generateStaticParams() {
   return PROJECTS.map((project) => ({
@@ -50,10 +50,10 @@ export default async function ProjectDetailPage({
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
   return (
-    <div className="min-h-screen bg-[#050507] text-[#f4f6fb]">
-      <Navbar />
+    <div className="min-h-screen bg-[#020817] text-[#f4f6fb]">
+      <Header />
 
-      <main id="main-content" className="mx-auto max-w-6xl px-6 pt-28 pb-24">
+      <main id="main-content" className="mx-auto max-w-6xl px-6 pt-12 pb-24">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#projects"
@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({
             {project.fullDescription}
           </p>
 
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap items-center gap-2 pt-2">
             {project.techStack.map((tech) => (
               <span
                 key={tech}
@@ -100,6 +100,17 @@ export default async function ProjectDetailPage({
                 {tech}
               </span>
             ))}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#00CFFF]/40 bg-[#05122a] px-3 py-1.5 font-mono text-xs text-[#00CFFF] transition-colors hover:border-[#00CFFF] hover:text-white"
+              >
+                <span>GitHub Repo</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </header>
 
