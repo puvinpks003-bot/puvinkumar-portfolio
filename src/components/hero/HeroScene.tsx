@@ -22,6 +22,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { buildMergedAvatarAssets } from "./buildMergedAvatar";
 
 export type ViewerMode = "avatar" | "clay" | "hologram" | "wireframe";
 
@@ -30,66 +31,100 @@ interface SceneProps {
 }
 
 const AVATAR_VERTEX_SHADER = `
-  uniform sampler2D uTexture;
-  uniform float uReliefDepth;
+  attribute float aSide;
   varying vec2 vUv;
-  varying float vLum;
+  varying float vSide;
+  varying vec3 vNormalDir;
+  varying vec3 vObjNormal;
+  varying vec3 vViewPos;
 
   void main() {
     vUv = uv;
-    vec4 tex = texture2D(uTexture, uv);
-    float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-    vLum = lum;
+    vSide = aSide;
+    vObjNormal = normalize(normal);
+    vNormalDir = normalize(normalMatrix * normal);
 
-    // Mask using true PNG alpha channel; feather subtly near alpha edge so front & back seams meet cleanly
-    float mask = smoothstep(0.15, 0.85, tex.a);
-
-    // Subtle convex body curvature in +Z for natural 3D volume from front and back
-    float centerCurve = cos((uv.x - 0.5) * 1.45) * 0.12 * mask;
-    vec3 displaced = position;
-    displaced.z += (lum * uReliefDepth + centerCurve) * mask;
-
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    vViewPos = -mvPosition.xyz;
+    gl_Position = projectionMatrix * mvPosition;
   }
 `;
 
 const AVATAR_FRAGMENT_SHADER = `
-  uniform sampler2D uTexture;
+  uniform sampler2D uFrontTex;
+  uniform sampler2D uBackTex;
   uniform int uMode;
   uniform float uTime;
   varying vec2 vUv;
-  varying float vLum;
+  varying float vSide;
+  varying vec3 vNormalDir;
+  varying vec3 vObjNormal;
+  varying vec3 vViewPos;
 
   void main() {
-    vec4 tex = texture2D(uTexture, vUv);
-    if (tex.a < 0.06) discard;
+    // Near the side seam (vSide -> 0), sample slightly inward along X normal so cutout rim halos never appear
+    float seamFactor = 1.0 - smoothstep(0.0, 0.45, abs(vSide));
+    vec2 sampleUv = vUv;
+    sampleUv.x = clamp(vUv.x - vObjNormal.x * 0.007 * seamFactor, 0.002, 0.998);
 
-    vec3 color = tex.rgb;
-    float alpha = tex.a;
+    vec4 frontSample = texture2D(uFrontTex, sampleUv);
+    vec4 backSample = texture2D(uBackTex, sampleUv);
+
+    // Weight by original opaque alpha coverage so edge contours pick real pixels before dilated fallback
+    float wF = smoothstep(0.22, 0.85, frontSample.a);
+    float wB = smoothstep(0.22, 0.85, backSample.a);
+
+    // Smooth cross-fade between front (+Z) and back (-Z) across merged side profile
+    float sideCoord = clamp(vSide * 0.68 + vObjNormal.z * 0.32, -1.0, 1.0);
+    float sideMix = smoothstep(-0.55, 0.55, sideCoord);
+
+    float totalF = sideMix * (0.20 + 0.80 * wF);
+    float totalB = (1.0 - sideMix) * (0.20 + 0.80 * wB);
+    float weightSum = max(totalF + totalB, 0.0001);
+
+    vec3 texRgb = (frontSample.rgb * totalF + backSample.rgb * totalB) / weightSum;
+    float lum = dot(texRgb, vec3(0.299, 0.587, 0.114));
+
+    vec3 N = normalize(vNormalDir);
+    vec3 V = normalize(vViewPos);
+    float fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 2.2);
+
+    vec3 keyDir = normalize(vec3(0.45, 0.72, 0.65));
+    vec3 fillDir = normalize(vec3(-0.65, 0.18, 0.42));
+    float keyDiff = max(dot(N, keyDir), 0.0);
+    float wrapKey = dot(N, keyDir) * 0.5 + 0.5;
+    float fillDiff = max(dot(N, fillDir), 0.0);
+
+    vec3 color = texRgb;
+    float alpha = 1.0;
 
     if (uMode == 1) {
-      // Studio clay sculpt mode
-      float clay = pow(vLum, 0.85) * 0.88 + 0.12;
-      color = mix(vec3(0.18, 0.19, 0.23), vec3(0.86, 0.87, 0.92), clay);
+      // Sculpted 3D studio clay mode using closed-manifold vertex normals + subtle garment relief
+      float shade = 0.28 + keyDiff * 0.62 + fillDiff * 0.20 + lum * 0.12;
+      vec3 clayBase = mix(vec3(0.18, 0.20, 0.25), vec3(0.87, 0.89, 0.94), clamp(shade, 0.0, 1.0));
+      color = clayBase + vec3(0.14, 0.20, 0.32) * fresnel;
     } else if (uMode == 2) {
-      // Electric-blue / cyan holographic scan mode
-      float scan = 0.82 + 0.18 * sin(vUv.y * 120.0 - uTime * 4.0);
-      vec3 holoBase = mix(vec3(0.06, 0.20, 0.48), vec3(0.42, 0.76, 1.0), vLum);
-      color = holoBase * scan * 1.15;
+      // Electric-blue / cyan 3D holographic scan shader
+      float scan = 0.80 + 0.20 * sin(vUv.y * 125.0 - uTime * 4.0);
+      vec3 holoCore = mix(vec3(0.05, 0.18, 0.45), vec3(0.32, 0.74, 1.0), clamp(lum * 0.65 + keyDiff * 0.45, 0.0, 1.0));
+      color = (holoCore * scan + vec3(0.36, 0.82, 1.0) * fresnel * 0.95) * 1.12;
+      alpha = clamp(0.68 + fresnel * 0.32, 0.68, 1.0);
     } else if (uMode == 3) {
-      // Silhouette-masked topological wireframe mesh mode
-      vec2 grid = abs(fract(vUv * vec2(44.0, 58.0) - 0.5) - 0.5);
-      float lineX = 1.0 - smoothstep(0.0, 0.12, grid.x);
-      float lineY = 1.0 - smoothstep(0.0, 0.12, grid.y);
-      float contour = 1.0 - smoothstep(0.0, 0.12, abs(fract(vLum * 14.0) - 0.5));
-      float wire = max(max(lineX, lineY), contour * 0.75);
-      vec3 meshBg = vec3(0.03, 0.06, 0.13) * (0.4 + vLum * 0.6);
-      vec3 meshLine = mix(vec3(0.23, 0.51, 0.96), vec3(0.65, 0.55, 0.98), vUv.y);
-      color = mix(meshBg, meshLine * (0.7 + vLum * 0.7), wire);
-      alpha *= mix(0.35, 1.0, wire);
+      // 3D topological wireframe mesh across full closed volume
+      vec2 grid = abs(fract(vUv * vec2(38.0, 56.0) - 0.5) - 0.5);
+      float lineX = 1.0 - smoothstep(0.0, 0.11, grid.x);
+      float lineY = 1.0 - smoothstep(0.0, 0.11, grid.y);
+      float ringZ = 1.0 - smoothstep(0.0, 0.12, abs(fract(vObjNormal.z * 5.0) - 0.5));
+      float wire = max(max(lineX, lineY), ringZ * 0.6);
+      vec3 meshBg = vec3(0.03, 0.06, 0.13) * (0.45 + keyDiff * 0.55);
+      vec3 meshLine = mix(vec3(0.24, 0.54, 0.98), vec3(0.62, 0.55, 0.98), vUv.y);
+      color = mix(meshBg, meshLine * (0.75 + lum * 0.55), wire) + vec3(0.22, 0.50, 0.96) * fresnel * 0.45;
+      alpha = mix(0.55, 1.0, max(wire, fresnel * 0.75));
     } else {
-      // Natural stylized 3D avatar with subtle studio clarity
-      color = tex.rgb * 1.03;
+      // Realistic merged 3D avatar with balanced studio wrap lighting + cool electric rim lighting
+      float studioShade = 0.92 + wrapKey * 0.16 + fillDiff * 0.06;
+      vec3 rimLight = vec3(0.24, 0.48, 0.90) * fresnel * 0.16;
+      color = texRgb * studioShade + rimLight;
     }
 
     gl_FragColor = vec4(color, alpha);
@@ -113,66 +148,56 @@ function AvatarModel({
   flipSignal,
   reducedMotion,
 }: AvatarStageProps) {
-  const frontMatRef = useRef<THREE.ShaderMaterial>(null);
-  const backMatRef = useRef<THREE.ShaderMaterial>(null);
+  const matRef = useRef<THREE.ShaderMaterial>(null);
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
 
-  const [frontTex, backTex] = useTexture(
-    ["/images/puvinkumar-avatar.png", "/images/puvinkumar-avatar-back.png"],
-    (loaded) => {
-      const list = Array.isArray(loaded) ? loaded : [loaded];
-      for (const tex of list) {
-        if (tex) {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.minFilter = THREE.LinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-        }
-      }
-    }
+  const [frontTex, backTex] = useTexture([
+    "/images/puvinkumar-avatar.png",
+    "/images/puvinkumar-avatar-back.png",
+  ]);
+
+  const assets = useMemo(
+    () =>
+      buildMergedAvatarAssets(
+        frontTex.image as HTMLImageElement,
+        backTex.image as HTMLImageElement
+      ),
+    [frontTex, backTex]
   );
 
-  const frontShaderArgs = useMemo(
+  useEffect(() => {
+    return () => {
+      assets.geometry.dispose();
+      assets.frontTexture.dispose();
+      assets.backTexture.dispose();
+    };
+  }, [assets]);
+
+  const shaderArgs = useMemo(
     () => ({
       transparent: true,
+      depthWrite: true,
+      depthTest: true,
       side: THREE.FrontSide,
       uniforms: {
-        uTexture: { value: frontTex },
-        uReliefDepth: { value: 0.2 },
+        uFrontTex: { value: assets.frontTexture },
+        uBackTex: { value: assets.backTexture },
         uMode: { value: 0 },
         uTime: { value: 0 },
       },
       vertexShader: AVATAR_VERTEX_SHADER,
       fragmentShader: AVATAR_FRAGMENT_SHADER,
     }),
-    [frontTex]
+    [assets]
   );
 
-  const backShaderArgs = useMemo(
-    () => ({
-      transparent: true,
-      side: THREE.FrontSide,
-      uniforms: {
-        uTexture: { value: backTex },
-        uReliefDepth: { value: 0.2 },
-        uMode: { value: 0 },
-        uTime: { value: 0 },
-      },
-      vertexShader: AVATAR_VERTEX_SHADER,
-      fragmentShader: AVATAR_FRAGMENT_SHADER,
-    }),
-    [backTex]
-  );
-
-  // Sync shader mode uniform across front and back meshes
+  // Sync shader mode uniform on merged avatar mesh
   useEffect(() => {
     const modeIndex =
       mode === "clay" ? 1 : mode === "hologram" ? 2 : mode === "wireframe" ? 3 : 0;
-    if (frontMatRef.current) {
-      frontMatRef.current.uniforms.uMode.value = modeIndex;
-    }
-    if (backMatRef.current) {
-      backMatRef.current.uniforms.uMode.value = modeIndex;
+    if (matRef.current) {
+      matRef.current.uniforms.uMode.value = modeIndex;
     }
   }, [mode]);
 
@@ -206,11 +231,8 @@ function AvatarModel({
   }, [zoomDistance, camera]);
 
   useFrame((state) => {
-    if (frontMatRef.current) {
-      frontMatRef.current.uniforms.uTime.value = state.clock.elapsedTime;
-    }
-    if (backMatRef.current) {
-      backMatRef.current.uniforms.uTime.value = state.clock.elapsedTime;
+    if (matRef.current) {
+      matRef.current.uniforms.uTime.value = state.clock.elapsedTime;
     }
   });
 
@@ -234,16 +256,9 @@ function AvatarModel({
       />
 
       <group position={[0, 0.04, 0]}>
-        {/* Front-facing full-body 3D avatar mesh */}
-        <mesh position={[0, 0.1, 0.008]}>
-          <planeGeometry args={[2.56, 3.42, 128, 128]} />
-          <shaderMaterial ref={frontMatRef} args={[frontShaderArgs]} />
-        </mesh>
-
-        {/* Rear-facing 180° full-body 3D avatar mesh (shows real back avatar instead of mirrored front) */}
-        <mesh position={[0, 0.1, -0.008]} rotation={[0, Math.PI, 0]}>
-          <planeGeometry args={[2.56, 3.42, 128, 128]} />
-          <shaderMaterial ref={backMatRef} args={[backShaderArgs]} />
+        {/* Unified watertight full-body 3D avatar mesh (merged front + back body) */}
+        <mesh position={[0, 0.14, 0]} geometry={assets.geometry}>
+          <shaderMaterial ref={matRef} args={[shaderArgs]} />
         </mesh>
 
         {/* Subtle contact shadow right beneath sneakers on turntable */}
