@@ -62,24 +62,23 @@ const AVATAR_FRAGMENT_SHADER = `
   varying vec3 vViewPos;
 
   void main() {
-    // Near the side seam (vSide -> 0), sample slightly inward along X normal so cutout rim halos never appear
-    float seamFactor = 1.0 - smoothstep(0.0, 0.45, abs(vSide));
+    // Only apply tiny inward UV nudge right along the merged z=0 side seam (|vSide| < 0.2)
+    float seamFactor = 1.0 - smoothstep(0.0, 0.20, abs(vSide));
     vec2 sampleUv = vUv;
-    sampleUv.x = clamp(vUv.x - vObjNormal.x * 0.007 * seamFactor, 0.002, 0.998);
+    sampleUv.x = clamp(vUv.x - vObjNormal.x * 0.003 * seamFactor, 0.002, 0.998);
 
     vec4 frontSample = texture2D(uFrontTex, sampleUv);
     vec4 backSample = texture2D(uBackTex, sampleUv);
 
     // Weight by original opaque alpha coverage so edge contours pick real pixels before dilated fallback
-    float wF = smoothstep(0.22, 0.85, frontSample.a);
-    float wB = smoothstep(0.22, 0.85, backSample.a);
+    float wF = smoothstep(0.25, 0.85, frontSample.a);
+    float wB = smoothstep(0.25, 0.85, backSample.a);
 
-    // Smooth cross-fade between front (+Z) and back (-Z) across merged side profile
-    float sideCoord = clamp(vSide * 0.68 + vObjNormal.z * 0.32, -1.0, 1.0);
-    float sideMix = smoothstep(-0.55, 0.55, sideCoord);
+    // Keep front view 100% frontTexture and back view 100% backTexture, cross-fading strictly at the narrow side seam
+    float sideMix = smoothstep(-0.20, 0.20, vSide);
 
-    float totalF = sideMix * (0.20 + 0.80 * wF);
-    float totalB = (1.0 - sideMix) * (0.20 + 0.80 * wB);
+    float totalF = sideMix * (0.10 + 0.90 * wF);
+    float totalB = (1.0 - sideMix) * (0.10 + 0.90 * wB);
     float weightSum = max(totalF + totalB, 0.0001);
 
     vec3 texRgb = (frontSample.rgb * totalF + backSample.rgb * totalB) / weightSum;
@@ -121,9 +120,9 @@ const AVATAR_FRAGMENT_SHADER = `
       color = mix(meshBg, meshLine * (0.75 + lum * 0.55), wire) + vec3(0.22, 0.50, 0.96) * fresnel * 0.45;
       alpha = mix(0.55, 1.0, max(wire, fresnel * 0.75));
     } else {
-      // Realistic merged 3D avatar with balanced studio wrap lighting + cool electric rim lighting
-      float studioShade = 0.92 + wrapKey * 0.16 + fillDiff * 0.06;
-      vec3 rimLight = vec3(0.24, 0.48, 0.90) * fresnel * 0.16;
+      // Realistic merged 3D avatar preserving true bright colors on face, denim & sneakers
+      float studioShade = 0.96 + wrapKey * 0.09 + fillDiff * 0.04;
+      vec3 rimLight = vec3(0.22, 0.46, 0.88) * fresnel * 0.14;
       color = texRgb * studioShade + rimLight;
     }
 
@@ -257,7 +256,7 @@ function AvatarModel({
 
       <group position={[0, 0.04, 0]}>
         {/* Unified watertight full-body 3D avatar mesh (merged front + back body) */}
-        <mesh position={[0, 0.14, 0]} geometry={assets.geometry}>
+        <mesh position={[0, 0.11, 0]} geometry={assets.geometry}>
           <shaderMaterial ref={matRef} args={[shaderArgs]} />
         </mesh>
 

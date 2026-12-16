@@ -24,19 +24,19 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  * Computes natural front-to-back anatomical half-depth (world units) along normalized body height (0=top, 1=bottom).
  */
 function getAnatomicalHalfDepth(yNorm: number): number {
-  const head = 0.23;
-  const neck = 0.145;
-  const torso = 0.255;
-  const hips = 0.21;
-  const legs = 0.16;
-  const shoes = 0.215;
+  const head = 0.19;
+  const neck = 0.125;
+  const torso = 0.24;
+  const hips = 0.20;
+  const legs = 0.15;
+  const shoes = 0.205;
 
-  if (yNorm < 0.21) return head;
-  if (yNorm < 0.25) return THREE.MathUtils.lerp(head, neck, smoothstep(0.21, 0.25, yNorm));
-  if (yNorm < 0.31) return THREE.MathUtils.lerp(neck, torso, smoothstep(0.25, 0.31, yNorm));
-  if (yNorm < 0.52) return torso;
-  if (yNorm < 0.62) return THREE.MathUtils.lerp(torso, hips, smoothstep(0.52, 0.62, yNorm));
-  if (yNorm < 0.72) return THREE.MathUtils.lerp(hips, legs, smoothstep(0.62, 0.72, yNorm));
+  if (yNorm < 0.19) return head;
+  if (yNorm < 0.23) return THREE.MathUtils.lerp(head, neck, smoothstep(0.19, 0.23, yNorm));
+  if (yNorm < 0.29) return THREE.MathUtils.lerp(neck, torso, smoothstep(0.23, 0.29, yNorm));
+  if (yNorm < 0.50) return torso;
+  if (yNorm < 0.60) return THREE.MathUtils.lerp(torso, hips, smoothstep(0.50, 0.60, yNorm));
+  if (yNorm < 0.70) return THREE.MathUtils.lerp(hips, legs, smoothstep(0.60, 0.70, yNorm));
   if (yNorm < 0.89) return legs;
   return THREE.MathUtils.lerp(legs, shoes, smoothstep(0.89, 0.94, yNorm));
 }
@@ -154,13 +154,28 @@ function createDilatedCanvasTexture(
     let head = 0;
     let tail = 0;
 
-    for (let i = 0; i < total; i++) {
-      if (data[i * 4 + 3] >= 165) {
-        dist[i] = 0;
-        queue[tail++] = i;
-      } else {
-        dist[i] = -1;
+    for (let y = 2; y < h - 2; y++) {
+      for (let x = 2; x < w - 2; x++) {
+        const i = y * w + x;
+        // Require solid neighbors slightly inward above sneaker soles so 1-2px white JPEG halo is replaced cleanly
+        const deepOpaque =
+          data[i * 4 + 3] >= 245 &&
+          (y > h * 0.9 ||
+            (data[(i - 2) * 4 + 3] >= 245 &&
+              data[(i + 2) * 4 + 3] >= 245 &&
+              data[(i - w * 2) * 4 + 3] >= 245 &&
+              data[(i + w * 2) * 4 + 3] >= 245));
+        if (deepOpaque) {
+          dist[i] = 0;
+          queue[tail++] = i;
+        } else {
+          dist[i] = -1;
+        }
       }
+    }
+    for (let x = 0; x < w; x++) {
+      dist[x] = -1;
+      dist[(h - 1) * w + x] = -1;
     }
 
     const maxSteps = 28;
@@ -317,11 +332,11 @@ function createWatertightBodyGeometry(
     }
   }
 
-  // Multi-pass boundary curve smoothing to eliminate staircase rims along the z=0 seam
+  // Gentle boundary curve smoothing (preserving crisp flat sneaker soles near bottom)
   const nextX = new Float32Array(vxPos);
   const nextY = new Float32Array(vyPos);
-  for (let pass = 0; pass < 4; pass++) {
-    for (let vy = 1; vy < vh - 1; vy++) {
+  for (let pass = 0; pass < 2; pass++) {
+    for (let vy = 1; vy < Math.floor(vh * 0.89); vy++) {
       for (let vx = 1; vx < vw - 1; vx++) {
         const vi = vy * vw + vx;
         if (!boundary[vi]) continue;
@@ -346,8 +361,8 @@ function createWatertightBodyGeometry(
           }
         }
         if (n >= 2) {
-          nextX[vi] = vxPos[vi] * 0.6 + (sumX / n) * 0.4;
-          nextY[vi] = vyPos[vi] * 0.6 + (sumY / n) * 0.4;
+          nextX[vi] = vxPos[vi] * 0.72 + (sumX / n) * 0.28;
+          nextY[vi] = vyPos[vi] * 0.72 + (sumY / n) * 0.28;
         }
       }
     }

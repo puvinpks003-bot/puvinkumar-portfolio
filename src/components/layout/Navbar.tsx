@@ -36,32 +36,62 @@ export function Navbar() {
 
   useEffect(() => {
     if (!isHome) return;
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+    const updateActiveFromScroll = () => {
+      const sections = NAV_ITEMS.map((item) =>
+        document.getElementById(item.id)
+      ).filter((el): el is HTMLElement => Boolean(el));
+
+      if (!sections.length) return;
+
+      // Focus line at 38% viewport height tracks pinned sections (such as #projects) accurately
+      const focusY = window.innerHeight * 0.38;
+      let matched = "";
+
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= focusY && rect.bottom >= focusY) {
+          matched = sec.id;
+          break;
         }
-      },
-      { rootMargin: "-35% 0px -50% 0px", threshold: 0.05 }
-    );
+        if (rect.top <= focusY) {
+          matched = sec.id;
+        }
+      }
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+      setActiveSection(matched);
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveFromScroll();
+      });
+    };
+
+    updateActiveFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    const settleTimer = window.setTimeout(updateActiveFromScroll, 450);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.clearTimeout(settleTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [isHome]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
+    id: string
   ) => {
     if (!isHome) return;
     e.preventDefault();
+    setActiveSection(id);
     setMobileOpen(false);
     scrollTo(href);
   };
@@ -100,11 +130,11 @@ export function Navbar() {
               <Link
                 key={item.id}
                 href={isHome ? item.href : `/${item.href}`}
-                onClick={(e) => handleNavClick(e, item.href)}
+                onClick={(e) => handleNavClick(e, item.href, item.id)}
                 className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-100"
+                    : "text-zinc-400 hover:bg-white/6 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -165,7 +195,7 @@ export function Navbar() {
                     href={isHome ? item.href : `/${item.href}`}
                     onClick={(e) => {
                       if (isHome) {
-                        handleNavClick(e, item.href);
+                        handleNavClick(e, item.href, item.id);
                       } else {
                         setMobileOpen(false);
                       }
