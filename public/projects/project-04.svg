@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07090F"/>
+      <stop offset="100%" stop-color="#0E101D"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="60%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg4)"/>
+  <rect width="1200" height="750" fill="url(#glow4)"/>
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0B0E17" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="64" y="56" width="1072" height="52" rx="18" fill="#101421"/>
+  <text x="96" y="86" fill="#93C5FD" font-family="monospace" font-size="11.5">ONLINE EXAMINATION PLATFORM · MULTI-ROLE ARCHITECTURE</text>
+  <rect x="904" y="71" width="204" height="22" rx="11" fill="#2563EB" fill-opacity="0.22" stroke="#3B82F6" stroke-opacity="0.45"/>
+  <text x="926" y="86" fill="#BFDBFE" font-family="monospace" font-size="10.5">ADMIN · TEACHER · STUDENT</text>
+
+  <!-- Three Role Cards Top -->
+  <rect x="92" y="132" width="320" height="168" rx="12" fill="#101524" stroke="#3B82F6" stroke-opacity="0.3"/>
+  <text x="116" y="164" fill="#60A5FA" font-family="monospace" font-size="11">MODULE 01</text>
+  <text x="116" y="194" fill="#F8FAFC" font-family="sans-serif" font-size="19" font-weight="700">Admin Portal</text>
+  <text x="116" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12.5">User governance &amp; RBAC</text>
+  <text x="116" y="246" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Course &amp; cohort structure</text>
+  <text x="116" y="270" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Platform-wide exam audits</text>
+
+  <rect x="440" y="132" width="320" height="168" rx="12" fill="#101524" stroke="#8B5CF6" stroke-opacity="0.35"/>
+  <text x="464" y="164" fill="#A78BFA" font-family="monospace" font-size="11">MODULE 02</text>
+  <text x="464" y="194" fill="#F8FAFC" font-family="sans-serif" font-size="19" font-weight="700">Teacher Portal</text>
+  <text x="464" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Question bank authoring</text>
+  <text x="464" y="246" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Scheduled exam publishing</text>
+  <text x="464" y="270" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Evaluation &amp; grading flows</text>
+
+  <rect x="788" y="132" width="320" height="168" rx="12" fill="#101524" stroke="#34D399" stroke-opacity="0.3"/>
+  <text x="812" y="164" fill="#6EE7B7" font-family="monospace" font-size="11">MODULE 03</text>
+  <text x="812" y="194" fill="#F8FAFC" font-family="sans-serif" font-size="19" font-weight="700">Student Portal</text>
+  <text x="812" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Timed assessment workspace</text>
+  <text x="812" y="246" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Response state persistence</text>
+  <text x="812" y="270" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Scorecard &amp; review history</text>
+
+  <!-- Bottom Active Assessment Interface Mock -->
+  <rect x="92" y="324" width="668" height="340" rx="12" fill="#0E1320" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="118" y="356" fill="#94A3B8" font-family="monospace" font-size="11">STUDENT ASSESSMENT SESSION</text>
+  <rect x="616" y="338" width="120" height="28" rx="14" fill="#1D4ED8" fill-opacity="0.22" stroke="#60A5FA" stroke-opacity="0.4"/>
+  <text x="640" y="356" fill="#BFDBFE" font-family="monospace" font-size="11">SESSION ACTIVE</text>
+
+  <text x="118" y="402" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="600">Q14. Relational Database Indexing &amp; Normalization</text>
+  <rect x="118" y="426" width="616" height="44" rx="8" fill="#151C2F" stroke="#ffffff" stroke-opacity="0.06"/>
+  <circle cx="144" cy="448" r="8" stroke="#64748B" stroke-width="1.5"/>
+  <text x="166" y="453" fill="#CBD5E1" font-family="sans-serif" font-size="13">Option A — Sequential scan without constraints</text>
+
+  <rect x="118" y="482" width="616" height="44" rx="8" fill="#1D4ED8" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.5"/>
+  <circle cx="144" cy="504" r="8" fill="#3B82F6"/>
+  <text x="166" y="509" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Option B — Composite index aligned with query predicates</text>
+
+  <rect x="118" y="538" width="616" height="44" rx="8" fill="#151C2F" stroke="#ffffff" stroke-opacity="0.06"/>
+  <circle cx="144" cy="560" r="8" stroke="#64748B" stroke-width="1.5"/>
+  <text x="166" y="565" fill="#CBD5E1" font-family="sans-serif" font-size="13">Option C — Denormalized unindexed text storage</text>
+
+  <rect x="118" y="602" width="140" height="38" rx="8" fill="#192136"/>
+  <text x="160" y="626" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Previous</text>
+  <rect x="594" y="602" width="140" height="38" rx="8" fill="#2563EB"/>
+  <text x="630" y="626" fill="#FFFFFF" font-family="sans-serif" font-size="12.5" font-weight="600">Save &amp; Next</text>
+
+  <!-- Question Navigator -->
+  <rect x="788" y="324" width="320" height="340" rx="12" fill="#0E1320" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="814" y="356" fill="#94A3B8" font-family="monospace" font-size="11">QUESTION MATRIX</text>
+  <g font-family="monospace" font-size="11">
+    <rect x="814" y="380" width="44" height="40" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.45"/><text x="829" y="405" fill="#A7F3D0">01</text>
+    <rect x="868" y="380" width="44" height="40" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.45"/><text x="883" y="405" fill="#A7F3D0">02</text>
+    <rect x="922" y="380" width="44" height="40" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.45"/><text x="937" y="405" fill="#A7F3D0">03</text>
+    <rect x="976" y="380" width="44" height="40" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.45"/><text x="991" y="405" fill="#A7F3D0">04</text>
+    <rect x="1030" y="380" width="44" height="40" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.45"/><text x="1045" y="405" fill="#A7F3D0">05</text>
+
+    <rect x="814" y="434" width="44" height="40" rx="8" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.45"/><text x="829" y="459" fill="#A7F3D0">06</text>
+    <rect x="868" y="434" width="44" height="40" rx="8" fill="#2563EB"/><text x="883" y="459" fill="#FFFFFF">07</text>
+    <rect x="922" y="434" width="44" height="40" rx="8" fill="#161E31"/><text x="937" y="459" fill="#94A3B8">08</text>
+    <rect x="976" y="434" width="44" height="40" rx="8" fill="#161E31"/><text x="991" y="459" fill="#94A3B8">09</text>
+    <rect x="1030" y="434" width="44" height="40" rx="8" fill="#161E31"/><text x="1045" y="459" fill="#94A3B8">10</text>
+  </g>
+  <rect x="814" y="512" width="268" height="126" rx="10" fill="#141B2D"/>
+  <text x="832" y="542" fill="#93C5FD" font-family="monospace" font-size="11">DJANGO + POSTGRESQL</text>
+  <text x="832" y="568" fill="#E2E8F0" font-family="sans-serif" font-size="12.5">Atomic attempt state tracking</text>
+  <text x="832" y="592" fill="#94A3B8" font-family="sans-serif" font-size="12">Role-scoped permission guards</text>
+  <text x="832" y="616" fill="#94A3B8" font-family="sans-serif" font-size="12">Automated evaluation workflows</text>
+</svg>

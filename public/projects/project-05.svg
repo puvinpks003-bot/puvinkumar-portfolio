@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08080E"/>
+      <stop offset="100%" stop-color="#131020"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="75%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg5)"/>
+  <rect width="1200" height="750" fill="url(#glow5)"/>
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0D0E17" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="64" y="56" width="1072" height="52" rx="18" fill="#141324"/>
+  <text x="96" y="86" fill="#DDD6FE" font-family="monospace" font-size="11.5">SIP INFRA SOLAR CRM · PIPELINE &amp; QUOTATION ENGINE</text>
+  <rect x="910" y="71" width="198" height="22" rx="11" fill="#7C3AED" fill-opacity="0.22" stroke="#8B5CF6" stroke-opacity="0.45"/>
+  <text x="936" y="86" fill="#DDD6FE" font-family="monospace" font-size="10.5">CRM WORKFLOWS</text>
+
+  <!-- 4 Pipeline Columns -->
+  <!-- Column 1: Leads -->
+  <rect x="92" y="132" width="236" height="532" rx="12" fill="#111321" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="112" y="164" fill="#93C5FD" font-family="monospace" font-size="11">01 · NEW LEADS</text>
+  <rect x="110" y="184" width="200" height="106" rx="10" fill="#171A2C" stroke="#3B82F6" stroke-opacity="0.3"/>
+  <text x="126" y="210" fill="#F8FAFC" font-family="sans-serif" font-size="13.5" font-weight="600">Commercial Rooftop</text>
+  <text x="126" y="232" fill="#94A3B8" font-family="sans-serif" font-size="11.5">Inquiry &amp; site intake</text>
+  <rect x="126" y="250" width="94" height="22" rx="6" fill="#2563EB" fill-opacity="0.22"/>
+  <text x="138" y="265" fill="#93C5FD" font-family="monospace" font-size="10">QUALIFYING</text>
+
+  <rect x="110" y="306" width="200" height="106" rx="10" fill="#171A2C" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="126" y="332" fill="#F8FAFC" font-family="sans-serif" font-size="13.5" font-weight="600">Residential Solar</text>
+  <text x="126" y="354" fill="#94A3B8" font-family="sans-serif" font-size="11.5">Lead capture assigned</text>
+  <rect x="126" y="372" width="84" height="22" rx="6" fill="#1E293B"/>
+  <text x="138" y="387" fill="#CBD5E1" font-family="monospace" font-size="10">ASSIGNED</text>
+
+  <!-- Column 2: Site Survey -->
+  <rect x="348" y="132" width="236" height="532" rx="12" fill="#111321" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="368" y="164" fill="#A78BFA" font-family="monospace" font-size="11">02 · PIPELINE STAGE</text>
+  <rect x="366" y="184" width="200" height="120" rx="10" fill="#171A2C" stroke="#8B5CF6" stroke-opacity="0.35"/>
+  <text x="382" y="210" fill="#F8FAFC" font-family="sans-serif" font-size="13.5" font-weight="600">Site Assessment</text>
+  <text x="382" y="232" fill="#94A3B8" font-family="sans-serif" font-size="11.5">Capacity &amp; roof telemetry</text>
+  <text x="382" y="254" fill="#94A3B8" font-family="sans-serif" font-size="11.5">Follow-up scheduled</text>
+  <rect x="382" y="270" width="96" height="22" rx="6" fill="#7C3AED" fill-opacity="0.25"/>
+  <text x="394" y="285" fill="#DDD6FE" font-family="monospace" font-size="10">IN REVIEW</text>
+
+  <rect x="366" y="320" width="200" height="104" rx="10" fill="#171A2C" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="382" y="346" fill="#F8FAFC" font-family="sans-serif" font-size="13.5" font-weight="600">Industrial Array</text>
+  <text x="382" y="368" fill="#94A3B8" font-family="sans-serif" font-size="11.5">Technical spec verified</text>
+  <rect x="382" y="384" width="84" height="22" rx="6" fill="#1E293B"/>
+  <text x="394" y="399" fill="#CBD5E1" font-family="monospace" font-size="10">READY</text>
+
+  <!-- Column 3 & 4 Combined: Quotation Builder -->
+  <rect x="604" y="132" width="504" height="532" rx="12" fill="#111321" stroke="#8B5CF6" stroke-opacity="0.25"/>
+  <text x="630" y="164" fill="#DDD6FE" font-family="monospace" font-size="11">03 · QUOTATION &amp; BUSINESS WORKFLOW</text>
+  <rect x="630" y="186" width="452" height="260" rx="12" fill="#16192B" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="654" y="218" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="700">Structured Solar Quotation</text>
+  <text x="654" y="242" fill="#94A3B8" font-family="monospace" font-size="11">BOM LINE ITEMS · TAX &amp; APPROVAL TRAIL</text>
+
+  <rect x="654" y="264" width="404" height="38" rx="6" fill="#1E2238"/>
+  <text x="670" y="288" fill="#E2E8F0" font-family="sans-serif" font-size="12.5">PV Modules &amp; Mounting Structure</text>
+  <text x="976" y="288" fill="#A78BFA" font-family="monospace" font-size="11">SPECIFIED</text>
+
+  <rect x="654" y="312" width="404" height="38" rx="6" fill="#1E2238"/>
+  <text x="670" y="336" fill="#E2E8F0" font-family="sans-serif" font-size="12.5">Inverter &amp; Grid Integration</text>
+  <text x="976" y="336" fill="#60A5FA" font-family="monospace" font-size="11">VERIFIED</text>
+
+  <rect x="654" y="360" width="404" height="38" rx="6" fill="#1E2238"/>
+  <text x="670" y="384" fill="#E2E8F0" font-family="sans-serif" font-size="12.5">Installation &amp; Commissioning</text>
+  <text x="976" y="384" fill="#34D399" font-family="monospace" font-size="11">INCLUDED</text>
+
+  <rect x="654" y="408" width="166" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <text x="674" y="424" fill="#6EE7B7" font-family="monospace" font-size="10.5">APPROVAL READY</text>
+
+  <!-- Workflow Automation Strip -->
+  <rect x="630" y="468" width="452" height="172" rx="12" fill="#0E101D" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="654" y="498" fill="#94A3B8" font-family="monospace" font-size="11">DJANGO WORKFLOW STATE MACHINE</text>
+  <text x="654" y="528" fill="#E2E8F0" font-family="sans-serif" font-size="13">Lead Intake → Qualification → Survey → Quotation → Handoff</text>
+  <rect x="654" y="550" width="404" height="10" rx="5" fill="#1E2238"/>
+  <rect x="654" y="550" width="310" height="10" rx="5" fill="#8B5CF6"/>
+  <text x="654" y="592" fill="#94A3B8" font-family="monospace" font-size="11">PostgreSQL relational audit log &amp; role-scoped CRM actions</text>
+  <text x="654" y="616" fill="#60A5FA" font-family="monospace" font-size="11">DRF APIs powering sales &amp; operations dashboards</text>
+</svg>

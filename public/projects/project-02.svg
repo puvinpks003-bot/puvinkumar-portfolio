@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07070D"/>
+      <stop offset="100%" stop-color="#110E1D"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg2)"/>
+  <rect width="1200" height="750" fill="url(#glow2)"/>
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200"/>
+    <path d="M240 0V750M480 0V750M720 0V750M960 0V750"/>
+  </g>
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0C0D16" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="64" y="56" width="1072" height="52" rx="18" fill="#121322"/>
+  <circle cx="96" cy="82" r="5" fill="#A78BFA"/>
+  <text x="116" y="86" fill="#DDD6FE" font-family="monospace" font-size="11.5">FUND ANALYTICS &amp; RECOMMENDATION ENGINE</text>
+  <rect x="890" y="71" width="218" height="22" rx="11" fill="#7C3AED" fill-opacity="0.22" stroke="#8B5CF6" stroke-opacity="0.45"/>
+  <text x="912" y="86" fill="#DDD6FE" font-family="monospace" font-size="10.5">PYTHON · NUMPY · PANDAS</text>
+
+  <!-- Data Pipeline Stages -->
+  <rect x="92" y="132" width="1016" height="96" rx="12" fill="#111322" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="116" y="158" fill="#8B5CF6" font-family="monospace" font-size="10.5">QUANTITATIVE WORKFLOW PIPELINE</text>
+  <rect x="116" y="174" width="210" height="36" rx="8" fill="#1A1D33" stroke="#8B5CF6" stroke-opacity="0.35"/>
+  <text x="136" y="196" fill="#E2E8F0" font-family="monospace" font-size="11.5">1. Dataset Ingestion</text>
+  <path d="M334 192H362" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="3 3"/>
+  <rect x="370" y="174" width="210" height="36" rx="8" fill="#1A1D33" stroke="#8B5CF6" stroke-opacity="0.35"/>
+  <text x="392" y="196" fill="#E2E8F0" font-family="monospace" font-size="11.5">2. Pandas Cleaning</text>
+  <path d="M588 192H616" stroke="#60A5FA" stroke-width="2" stroke-dasharray="3 3"/>
+  <rect x="624" y="174" width="210" height="36" rx="8" fill="#1A1D33" stroke="#60A5FA" stroke-opacity="0.35"/>
+  <text x="646" y="196" fill="#E2E8F0" font-family="monospace" font-size="11.5">3. NumPy Scoring</text>
+  <path d="M842 192H870" stroke="#34D399" stroke-width="2" stroke-dasharray="3 3"/>
+  <rect x="878" y="174" width="206" height="36" rx="8" fill="#1E293B" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="898" y="196" fill="#A7F3D0" font-family="monospace" font-size="11.5">4. Django API Output</text>
+
+  <!-- Left Matrix Comparison -->
+  <rect x="92" y="248" width="600" height="416" rx="12" fill="#111322" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="118" y="280" fill="#94A3B8" font-family="monospace" font-size="11">FUND EVALUATION MATRIX (PANDAS DATAFRAME)</text>
+  <!-- Table Header -->
+  <rect x="116" y="300" width="552" height="34" rx="6" fill="#191C30"/>
+  <text x="132" y="321" fill="#A78BFA" font-family="monospace" font-size="10.5">FUND CATEGORY</text>
+  <text x="320" y="321" fill="#A78BFA" font-family="monospace" font-size="10.5">VOLATILITY</text>
+  <text x="450" y="321" fill="#A78BFA" font-family="monospace" font-size="10.5">WEIGHTING</text>
+  <text x="580" y="321" fill="#A78BFA" font-family="monospace" font-size="10.5">RANK</text>
+
+  <!-- Rows with visual bars -->
+  <rect x="116" y="346" width="552" height="56" rx="8" fill="#151829"/>
+  <text x="132" y="378" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Equity Growth Cohort</text>
+  <rect x="320" y="370" width="84" height="8" rx="4" fill="#272D45"/>
+  <rect x="320" y="370" width="62" height="8" rx="4" fill="#8B5CF6"/>
+  <rect x="450" y="370" width="84" height="8" rx="4" fill="#272D45"/>
+  <rect x="450" y="370" width="74" height="8" rx="4" fill="#60A5FA"/>
+  <rect x="578" y="362" width="68" height="24" rx="12" fill="#7C3AED" fill-opacity="0.25"/>
+  <text x="598" y="378" fill="#DDD6FE" font-family="monospace" font-size="11">TIER A</text>
+
+  <rect x="116" y="414" width="552" height="56" rx="8" fill="#151829"/>
+  <text x="132" y="446" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Balanced Hybrid Index</text>
+  <rect x="320" y="438" width="84" height="8" rx="4" fill="#272D45"/>
+  <rect x="320" y="438" width="44" height="8" rx="4" fill="#8B5CF6"/>
+  <rect x="450" y="438" width="84" height="8" rx="4" fill="#272D45"/>
+  <rect x="450" y="438" width="66" height="8" rx="4" fill="#60A5FA"/>
+  <rect x="578" y="430" width="68" height="24" rx="12" fill="#2563EB" fill-opacity="0.25"/>
+  <text x="598" y="446" fill="#BFDBFE" font-family="monospace" font-size="11">TIER A</text>
+
+  <rect x="116" y="482" width="552" height="56" rx="8" fill="#151829"/>
+  <text x="132" y="514" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Debt &amp; Liquid Reserve</text>
+  <rect x="320" y="506" width="84" height="8" rx="4" fill="#272D45"/>
+  <rect x="320" y="506" width="24" height="8" rx="4" fill="#34D399"/>
+  <rect x="450" y="506" width="84" height="8" rx="4" fill="#272D45"/>
+  <rect x="450" y="506" width="56" height="8" rx="4" fill="#60A5FA"/>
+  <rect x="578" y="498" width="68" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <text x="598" y="514" fill="#A7F3D0" font-family="monospace" font-size="11">CORE</text>
+
+  <rect x="116" y="550" width="552" height="90" rx="8" fill="#0E101C" stroke="#8B5CF6" stroke-opacity="0.2"/>
+  <text x="134" y="576" fill="#A78BFA" font-family="monospace" font-size="10.5">df.groupby('category').agg(vectorized_score)</text>
+  <text x="134" y="600" fill="#94A3B8" font-family="monospace" font-size="10.5">np.nan_to_num(rolling_metrics) → ranked_recommendations</text>
+  <text x="134" y="624" fill="#64748B" font-family="monospace" font-size="10.5">Django REST serializer → JSON recommendation payload</text>
+
+  <!-- Right Distribution Curve -->
+  <rect x="712" y="248" width="396" height="416" rx="12" fill="#111322" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="738" y="280" fill="#94A3B8" font-family="monospace" font-size="11">RISK / RETURN CLUSTERING</text>
+  <circle cx="910" cy="420" r="118" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="4 4"/>
+  <circle cx="910" cy="420" r="78" stroke="#8B5CF6" stroke-opacity="0.25"/>
+  <circle cx="910" cy="420" r="38" stroke="#60A5FA" stroke-opacity="0.4"/>
+  <circle cx="870" cy="375" r="9" fill="#8B5CF6"/>
+  <circle cx="948" cy="392" r="11" fill="#60A5FA"/>
+  <circle cx="915" cy="465" r="8" fill="#34D399"/>
+  <circle cx="852" cy="442" r="7" fill="#A78BFA"/>
+  <circle cx="972" cy="450" r="7" fill="#93C5FD"/>
+  <rect x="742" y="582" width="336" height="58" rx="10" fill="#171A2E"/>
+  <text x="760" y="606" fill="#E2E8F0" font-family="sans-serif" font-size="12.5" font-weight="600">Normalized Portfolio Fit</text>
+  <text x="760" y="626" fill="#94A3B8" font-family="monospace" font-size="10.5">Multi-factor screening via Python &amp; Django</text>
+</svg>

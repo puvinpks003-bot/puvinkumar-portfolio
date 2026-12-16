@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06090F"/>
+      <stop offset="100%" stop-color="#09131C"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="35%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg3)"/>
+  <rect width="1200" height="750" fill="url(#glow3)"/>
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0B0F17" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="64" y="56" width="1072" height="52" rx="18" fill="#101724"/>
+  <text x="96" y="86" fill="#67E8F9" font-family="monospace" font-size="11.5">SMART ATTENDANCE &amp; WORKFORCE MONITORING</text>
+  <rect x="910" y="71" width="198" height="22" rx="11" fill="#0891B2" fill-opacity="0.22" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="932" y="86" fill="#A5F3FC" font-family="monospace" font-size="10.5">FACIAL RECOGNITION</text>
+
+  <!-- Left Recognition Terminal -->
+  <rect x="92" y="132" width="460" height="532" rx="14" fill="#0D1420" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="118" y="164" fill="#94A3B8" font-family="monospace" font-size="11">VERIFICATION VIEWPORT</text>
+  <rect x="118" y="182" width="408" height="330" rx="12" fill="#070B12" stroke="#22D3EE" stroke-opacity="0.3"/>
+  <!-- Face mesh wireframe stylized -->
+  <ellipse cx="322" cy="336" rx="76" ry="96" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M276 312 Q322 292 368 312" stroke="#67E8F9" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="294" cy="324" r="5" fill="#22D3EE"/>
+  <circle cx="350" cy="324" r="5" fill="#22D3EE"/>
+  <path d="M322 324V360L308 368" stroke="#67E8F9" stroke-opacity="0.7" stroke-width="1.5"/>
+  <path d="M298 390 Q322 406 346 390" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+  <!-- Corner Brackets -->
+  <path d="M210 236V214H232 M412 214H434V236 M210 436V458H232 M434 436V458H412" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="218" y1="348" x2="426" y2="348" stroke="#22D3EE" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+  <rect x="216" y="472" width="212" height="26" rx="13" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-opacity="0.5"/>
+  <text x="252" y="489" fill="#6EE7B7" font-family="monospace" font-size="11">IDENTITY VERIFIED</text>
+
+  <!-- Terminal Metadata -->
+  <rect x="118" y="532" width="408" height="108" rx="10" fill="#111927"/>
+  <text x="138" y="560" fill="#94A3B8" font-family="monospace" font-size="10.5">CHECK-IN PIPELINE</text>
+  <text x="138" y="586" fill="#E2E8F0" font-family="sans-serif" font-size="13.5" font-weight="600">Automated Timestamp &amp; Shift Validation</text>
+  <text x="138" y="612" fill="#67E8F9" font-family="monospace" font-size="11">POST /api/attendance/verify/ → PostgreSQL</text>
+
+  <!-- Right Workforce Roster & Logs -->
+  <rect x="574" y="132" width="534" height="532" rx="14" fill="#0D1420" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="600" y="164" fill="#94A3B8" font-family="monospace" font-size="11">WORKFORCE MONITORING CONSOLE</text>
+  <rect x="600" y="186" width="152" height="78" rx="10" fill="#121C2C"/>
+  <text x="616" y="212" fill="#6E778D" font-family="monospace" font-size="10">CHECK-INS</text>
+  <text x="616" y="244" fill="#67E8F9" font-family="sans-serif" font-size="20" font-weight="700">Active</text>
+  <rect x="765" y="186" width="152" height="78" rx="10" fill="#121C2C"/>
+  <text x="781" y="212" fill="#6E778D" font-family="monospace" font-size="10">SHIFT RULES</text>
+  <text x="781" y="244" fill="#E2E8F0" font-family="sans-serif" font-size="20" font-weight="700">Enforced</text>
+  <rect x="930" y="186" width="152" height="78" rx="10" fill="#121C2C"/>
+  <text x="946" y="212" fill="#6E778D" font-family="monospace" font-size="10">DATABASE</text>
+  <text x="946" y="244" fill="#A78BFA" font-family="sans-serif" font-size="20" font-weight="700">Postgres</text>
+
+  <text x="600" y="304" fill="#6E778D" font-family="monospace" font-size="10.5">RECENT ATTENDANCE EVENTS</text>
+  <g>
+    <rect x="600" y="322" width="482" height="62" rx="10" fill="#121B2B"/>
+    <circle cx="628" cy="353" r="14" fill="#164E63"/>
+    <text x="656" y="348" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Morning Shift Check-In</text>
+    <text x="656" y="368" fill="#94A3B8" font-family="monospace" font-size="10.5">Biometric match confirmed</text>
+    <rect x="964" y="341" width="98" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+    <text x="984" y="357" fill="#6EE7B7" font-family="monospace" font-size="10.5">ON TIME</text>
+
+    <rect x="600" y="398" width="482" height="62" rx="10" fill="#121B2B"/>
+    <circle cx="628" cy="429" r="14" fill="#1E3A8A"/>
+    <text x="656" y="424" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Operations Department Log</text>
+    <text x="656" y="444" fill="#94A3B8" font-family="monospace" font-size="10.5">Shift schedule synchronized</text>
+    <rect x="964" y="417" width="98" height="24" rx="12" fill="#3B82F6" fill-opacity="0.2"/>
+    <text x="984" y="433" fill="#93C5FD" font-family="monospace" font-size="10.5">LOGGED</text>
+
+    <rect x="600" y="474" width="482" height="62" rx="10" fill="#121B2B"/>
+    <circle cx="628" cy="505" r="14" fill="#4C1D95"/>
+    <text x="656" y="500" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Exception Review Queue</text>
+    <text x="656" y="520" fill="#94A3B8" font-family="monospace" font-size="10.5">Admin verification workflow</text>
+    <rect x="964" y="493" width="98" height="24" rx="12" fill="#8B5CF6" fill-opacity="0.2"/>
+    <text x="984" y="509" fill="#DDD6FE" font-family="monospace" font-size="10.5">AUDITED</text>
+  </g>
+
+  <rect x="600" y="556" width="482" height="84" rx="10" fill="#0B111C" stroke="#22D3EE" stroke-opacity="0.18"/>
+  <text x="620" y="584" fill="#67E8F9" font-family="monospace" font-size="11">Django Admin &amp; Reporting Views</text>
+  <text x="620" y="610" fill="#94A3B8" font-family="sans-serif" font-size="12.5">Daily attendance summaries, exception alerts &amp; shift exports</text>
+</svg>

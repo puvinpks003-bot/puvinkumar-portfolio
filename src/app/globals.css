@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050507;
+  --bg-charcoal: #0b0c10;
+  --bg-elevated: #11131a;
+  --bg-surface: #161923;
+  --text-primary: #f4f6fb;
+  --text-secondary: #a1a7b8;
+  --text-muted: #6e7588;
+  --accent-blue: #3b82f6;
+  --accent-blue-bright: #60a5fa;
+  --accent-violet: #8b5cf6;
+  --accent-violet-bright: #a78bfa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(96, 165, 250, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232736;
+  border-radius: 9999px;
+  border: 2px solid #050507;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Accessible focus indicator */
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility (accessible to screen readers, visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native top-layer modal dialog scroll containment & animation */
+dialog.project-dialog {
+  margin: auto;
+  max-width: min(1040px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  background-color: #0b0c10;
+  color: var(--text-primary);
+  padding: 0;
+  box-shadow:
+    0 32px 80px -16px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(59, 130, 246, 0.14);
+}
+
+dialog.project-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.project-dialog::backdrop {
+  background: rgba(3, 4, 7, 0.82);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.project-dialog {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+    transition:
+      opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  dialog.project-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.project-dialog[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+  }
+}
+
+/* Contact form after-interaction validation states */
+.field-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background-color: #0e1017;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--text-primary);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field-control:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.field-control:focus {
+  border-color: #60a5fa;
+  outline: none;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #f87171;
+  background-color: rgba(248, 113, 113, 0.06);
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.field-error {
+  display: none;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+/* Architectural editorial grid & ambient lighting */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(120deg, #f4f6fb 15%, #60a5fa 55%, #a78bfa 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(96, 165, 250, 0.28) 50%,
+    rgba(255, 255, 255, 0.12) 80%,
+    transparent
+  );
+}
+
+/* Subtle hero radial aura animation opted in only for non-reduced motion */
+@keyframes pulse-aura {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+}
+
+.hero-aura {
+  opacity: 0.52;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-aura 9s ease-in-out infinite;
+  }
+}

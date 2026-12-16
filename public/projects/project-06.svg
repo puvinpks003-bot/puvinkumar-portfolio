@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05080F"/>
+      <stop offset="100%" stop-color="#08141E"/>
+    </linearGradient>
+    <radialGradient id="glow6" cx="42%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg6)"/>
+  <rect width="1200" height="750" fill="url(#glow6)"/>
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0B1019" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="64" y="56" width="1072" height="52" rx="18" fill="#101826"/>
+  <text x="96" y="86" fill="#67E8F9" font-family="monospace" font-size="11.5">SIP MOBILITY EV ECOSYSTEM · MAPS &amp; TELEMETRY</text>
+  <rect x="866" y="71" width="242" height="22" rx="11" fill="#0891B2" fill-opacity="0.22" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="888" y="86" fill="#A5F3FC" font-family="monospace" font-size="10.5">GOOGLE MAPS · TELEMETRY · APP</text>
+
+  <!-- Map Canvas Left -->
+  <rect x="92" y="132" width="644" height="532" rx="14" fill="#08101A" stroke="#22D3EE" stroke-opacity="0.25"/>
+  <!-- Stylized Street Grid -->
+  <g stroke="#1E3A5F" stroke-opacity="0.45" stroke-width="2">
+    <path d="M92 240H736M92 380H736M92 520H736"/>
+    <path d="M220 132V664M410 132V664M590 132V664"/>
+    <path d="M130 600 Q360 440 690 210" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <text x="118" y="164" fill="#94A3B8" font-family="monospace" font-size="11">GOOGLE MAPS CHARGING NETWORK OVERLAY</text>
+
+  <!-- Station Pins -->
+  <g>
+    <circle cx="220" cy="240" r="24" fill="#22D3EE" fill-opacity="0.18"/>
+    <circle cx="220" cy="240" r="10" fill="#22D3EE"/>
+    <rect x="242" y="218" width="144" height="44" rx="8" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.45"/>
+    <text x="256" y="237" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="600">Hub Node A</text>
+    <text x="256" y="253" fill="#6EE7B7" font-family="monospace" font-size="10">CCS2 · AVAILABLE</text>
+
+    <circle cx="410" cy="380" r="28" fill="#3B82F6" fill-opacity="0.2"/>
+    <circle cx="410" cy="380" r="11" fill="#60A5FA"/>
+    <rect x="434" y="358" width="154" height="44" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-opacity="0.5"/>
+    <text x="448" y="377" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="600">Fast Charger B</text>
+    <text x="448" y="393" fill="#93C5FD" font-family="monospace" font-size="10">SESSION ACTIVE</text>
+
+    <circle cx="590" cy="280" r="22" fill="#8B5CF6" fill-opacity="0.2"/>
+    <circle cx="590" cy="280" r="9" fill="#A78BFA"/>
+    <rect x="520" y="220" width="144" height="42" rx="8" fill="#0F172A" stroke="#8B5CF6" stroke-opacity="0.45"/>
+    <text x="534" y="238" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="600">Station Node C</text>
+    <text x="534" y="253" fill="#DDD6FE" font-family="monospace" font-size="10">TELEMETRY OK</text>
+  </g>
+
+  <!-- Right Mobile & Telemetry Stack -->
+  <rect x="758" y="132" width="350" height="254" rx="14" fill="#0E1624" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="782" y="164" fill="#67E8F9" font-family="monospace" font-size="11">CHARGER TELEMETRY STREAM</text>
+  <rect x="782" y="184" width="302" height="48" rx="8" fill="#131E30"/>
+  <text x="798" y="205" fill="#94A3B8" font-family="monospace" font-size="10">CONNECTOR STATE</text>
+  <text x="798" y="222" fill="#6EE7B7" font-family="monospace" font-size="12">CHARGING · HEARTBEAT SYNCED</text>
+
+  <rect x="782" y="244" width="145" height="60" rx="8" fill="#131E30"/>
+  <text x="798" y="268" fill="#94A3B8" font-family="monospace" font-size="10">SESSION LOGS</text>
+  <text x="798" y="290" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="600">PostgreSQL</text>
+
+  <rect x="939" y="244" width="145" height="60" rx="8" fill="#131E30"/>
+  <text x="955" y="268" fill="#94A3B8" font-family="monospace" font-size="10">REALTIME SYNC</text>
+  <text x="955" y="290" fill="#60A5FA" font-family="sans-serif" font-size="14" font-weight="600">Firebase</text>
+
+  <rect x="782" y="316" width="302" height="48" rx="8" fill="#111A29"/>
+  <text x="798" y="344" fill="#CBD5E1" font-family="monospace" font-size="11">DRF Telemetry Ingestion API</text>
+
+  <!-- Mobile App Companion Panel -->
+  <rect x="758" y="406" width="350" height="258" rx="14" fill="#0E1624" stroke="#3B82F6" stroke-opacity="0.25"/>
+  <text x="782" y="438" fill="#93C5FD" font-family="monospace" font-size="11">MOBILE APPLICATION ECOSYSTEM</text>
+  <rect x="782" y="458" width="302" height="54" rx="10" fill="#152236"/>
+  <text x="800" y="482" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Station Locator &amp; Routing</text>
+  <text x="800" y="500" fill="#94A3B8" font-family="monospace" font-size="10.5">Google Maps SDK integration</text>
+
+  <rect x="782" y="524" width="302" height="54" rx="10" fill="#152236"/>
+  <text x="800" y="548" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Session Start / Stop Control</text>
+  <text x="800" y="566" fill="#94A3B8" font-family="monospace" font-size="10.5">Django REST Framework orchestration</text>
+
+  <rect x="782" y="590" width="302" height="54" rx="10" fill="#152236"/>
+  <text x="800" y="614" fill="#F8FAFC" font-family="sans-serif" font-size="13" font-weight="600">Live Status Notifications</text>
+  <text x="800" y="632" fill="#6EE7B7" font-family="monospace" font-size="10.5">Telemetry-backed mobile updates</text>
+</svg>

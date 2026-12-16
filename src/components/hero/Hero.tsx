@@ -1,0 +1,227 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
+import { ArrowDownRight, Download, MapPin, Terminal } from "lucide-react";
+import { PERSONAL_INFO } from "@/data/portfolio";
+import { useSmoothScroll } from "@/components/providers/LenisProvider";
+
+const HeroScene = dynamic(() => import("@/components/hero/HeroScene"), {
+  ssr: false,
+  loading: () => (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center"
+    >
+      <div className="h-56 w-56 rounded-full border border-blue-500/20 bg-blue-500/10 blur-xl" />
+    </div>
+  ),
+});
+
+const HERO_STACK_PILLS = [
+  "Python",
+  "Django",
+  "DRF",
+  "FastAPI",
+  "PostgreSQL",
+  "NumPy · Pandas",
+];
+
+export function Hero() {
+  const { scrollTo, reducedMotion } = useSmoothScroll();
+  const [roleIndex, setRoleIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % PERSONAL_INFO.dynamicRoles.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-hero-reveal]", {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="hero"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10"
+    >
+      {/* Subtle architectural background grid + atmospheric electric blue / violet lighting */}
+      <div
+        aria-hidden="true"
+        className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-aura pointer-events-none absolute -top-28 left-[15%] h-[420px] w-[420px] rounded-full bg-blue-600/16 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-aura pointer-events-none absolute right-[10%] bottom-[8%] h-[400px] w-[400px] rounded-full bg-violet-600/16 blur-[135px]"
+      />
+
+      {/* Centered Hero Grid */}
+      <div className="relative my-auto mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-4 lg:grid-cols-12 lg:gap-12">
+        {/* Left Editorial Column */}
+        <div className="z-10 min-w-0 space-y-6 lg:col-span-6">
+          {/* Status Pill */}
+          <div
+            data-hero-reveal
+            className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#0b0d14]/85 px-4 py-1.5 text-xs text-zinc-300 backdrop-blur-sm"
+          >
+            <span className="inline-flex items-center gap-2 font-mono text-blue-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+              {PERSONAL_INFO.experienceLabel} experience
+            </span>
+            <span aria-hidden="true" className="text-zinc-600">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-zinc-400">
+              <MapPin className="h-3 w-3 text-violet-400" aria-hidden="true" />
+              {PERSONAL_INFO.location}
+            </span>
+          </div>
+
+          {/* Title & Name */}
+          <div className="space-y-3">
+            <p
+              data-hero-reveal
+              className="font-mono text-xs tracking-[0.24em] text-blue-400 uppercase sm:text-sm"
+            >
+              {PERSONAL_INFO.title}
+            </p>
+            <h1
+              data-hero-reveal
+              className="font-display text-[clamp(2.25rem,5vw,4.35rem)] leading-[1.02] font-bold tracking-tight text-white"
+            >
+              {PERSONAL_INFO.displayFirst}{" "}
+              <span className="text-gradient-accent">
+                {PERSONAL_INFO.displayLast}
+              </span>
+            </h1>
+          </div>
+
+          {/* Dynamic Role Badge */}
+          <div
+            data-hero-reveal
+            className="inline-flex w-full max-w-md items-center gap-3 rounded-xl border border-white/10 bg-[#0b0d14]/80 px-4 py-2.5"
+          >
+            <Terminal
+              className="h-4 w-4 shrink-0 text-blue-400"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+              Focus
+            </span>
+            <div className="relative h-6 flex-1 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={PERSONAL_INFO.dynamicRoles[roleIndex]}
+                  initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="block truncate font-mono text-sm font-medium text-blue-200"
+                >
+                  {PERSONAL_INFO.dynamicRoles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Intro Statement */}
+          <p
+            data-hero-reveal
+            className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-relaxed"
+          >
+            {PERSONAL_INFO.intro}
+          </p>
+
+          {/* Primary CTAs */}
+          <div
+            data-hero-reveal
+            className="flex flex-wrap items-center gap-3.5 pt-1"
+          >
+            <button
+              type="button"
+              onClick={() => scrollTo("#projects")}
+              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(59,130,246,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-violet-500"
+            >
+              <span>Explore Projects</span>
+              <ArrowDownRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+            </button>
+
+            <a
+              href={PERSONAL_INFO.resumeUrl}
+              download={PERSONAL_INFO.resumeFilename}
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/15 bg-[#0d1018] px-6 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-blue-400/50 hover:bg-[#141826]"
+            >
+              <Download className="h-4 w-4 text-blue-400" aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          {/* Core Stack Signature Strip */}
+          <div
+            data-hero-reveal
+            className="flex flex-wrap items-center gap-2 border-t border-white/8 pt-5"
+          >
+            <span className="mr-1 font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+              Core Stack
+            </span>
+            {HERO_STACK_PILLS.map((pill) => (
+              <span
+                key={pill}
+                className="rounded-md border border-white/8 bg-[#0b0d14] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+              >
+                {pill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right 3D Model Viewer Stage */}
+        <div className="relative lg:col-span-6">
+          <div className="relative mx-auto flex h-[500px] w-full max-w-[440px] flex-col overflow-hidden rounded-3xl border border-white/12 bg-[radial-gradient(circle_at_50%_40%,rgba(59,130,246,0.12)_0%,rgba(139,92,246,0.08)_38%,rgba(11,13,20,0.92)_75%,rgba(5,5,7,0.98)_100%)] shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:h-[570px] sm:max-w-[540px] lg:max-w-none">
+            <HeroScene reducedMotion={reducedMotion} />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Scroll Cue cleanly framed inside viewport */}
+      <div className="relative mx-auto mt-4 flex w-full max-w-7xl items-center justify-center px-6">
+        <button
+          type="button"
+          onClick={() => scrollTo("#about")}
+          className="inline-flex items-center gap-2.5 rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase transition-colors hover:text-zinc-200"
+        >
+          <span className="h-px w-6 bg-zinc-700" />
+          <span>Scroll to explore</span>
+          <span className="h-px w-6 bg-zinc-700" />
+        </button>
+      </div>
+    </section>
+  );
+}
