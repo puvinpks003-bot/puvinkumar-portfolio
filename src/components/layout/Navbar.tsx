@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Box, Download, Menu, X } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/providers/LenisProvider";
 
@@ -27,7 +27,7 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+      setScrolled(window.scrollY > 120);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -67,33 +67,44 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6">
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-colors duration-300 sm:px-6 ${
-          scrolled
-            ? "border-white/12 bg-[#08090e]/88 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
-            : "border-white/6 bg-[#08090e]/45 backdrop-blur-sm"
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2 transition-all duration-300 sm:px-6 ${
+          scrolled || !isHome
+            ? "border-blue-400/20 bg-[#060a16]/90 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+            : "border-transparent bg-transparent"
         }`}
       >
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-lg py-1 pr-2"
-          aria-label="Puvin Kumar S home"
+          aria-label="Puvinkumar S home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-400/30 bg-gradient-to-br from-blue-500/20 to-violet-500/20 font-display text-sm font-bold tracking-tight text-white transition-transform duration-300 group-hover:scale-105">
-            PK
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-400/35 bg-gradient-to-br from-blue-600/30 to-sky-500/20 text-sky-300 shadow-[0_0_16px_rgba(59,130,246,0.28)] transition-transform duration-300 group-hover:scale-105">
+            <Box className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="hidden flex-col sm:flex">
-            <span className="font-display text-sm font-semibold tracking-tight text-white">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-display text-sm font-semibold tracking-tight text-white sm:text-base">
               {PERSONAL_INFO.name}
             </span>
-            <span className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
-              Django Specialist
+            <span aria-hidden="true" className="hidden text-zinc-600 sm:inline">
+              |
             </span>
-          </span>
+            <span className="hidden text-xs text-zinc-300 sm:inline">
+              Full-Stack Developer
+            </span>
+          </div>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        {/* Show top section links cleanly once user scrolls below Hero or on case study pages */}
+        <nav
+          aria-label="Primary"
+          className={`hidden items-center gap-1 transition-opacity duration-300 lg:flex ${
+            scrolled || !isHome
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+          }`}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = isHome && activeSection === item.id;
             return (
@@ -101,17 +112,15 @@ export function Navbar() {
                 key={item.id}
                 href={isHome ? item.href : `/${item.href}`}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-100"
+                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                  isActive ? "text-white" : "text-zinc-400 hover:text-zinc-100"
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-lg border border-blue-400/25 bg-blue-500/10"
+                    className="absolute inset-0 -z-10 rounded-lg border border-blue-400/25 bg-blue-500/12"
                     transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   />
                 )}
@@ -124,7 +133,7 @@ export function Navbar() {
           <a
             href={PERSONAL_INFO.resumeUrl}
             download={PERSONAL_INFO.resumeFilename}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-blue-400/35 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-200 transition-colors hover:border-blue-400/70 hover:bg-blue-500/20 hover:text-white sm:text-sm"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-blue-400/35 bg-blue-500/12 px-3.5 py-1.5 text-xs font-semibold text-blue-200 transition-colors hover:border-blue-400/70 hover:bg-blue-500/22 hover:text-white sm:text-sm"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
@@ -136,7 +145,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-200 transition-colors hover:border-white/25 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-zinc-200 transition-colors hover:border-white/25 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -156,7 +165,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/12 bg-[#0b0c10]/95 p-4 backdrop-blur-md lg:hidden"
+            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/12 bg-[#070b18]/95 p-4 backdrop-blur-md lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
