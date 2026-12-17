@@ -1,24 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
-import { ArrowDownRight, Download, MapPin, Terminal } from "lucide-react";
+import {
+  ArrowDownRight,
+  Download,
+  Mail,
+  MapPin,
+  Terminal,
+} from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/providers/LenisProvider";
-
-const HeroScene = dynamic(() => import("@/components/hero/HeroScene"), {
-  ssr: false,
-  loading: () => (
-    <div
-      aria-hidden="true"
-      className="flex h-full w-full items-center justify-center"
-    >
-      <div className="h-56 w-56 rounded-full border border-blue-500/20 bg-blue-500/10 blur-xl" />
-    </div>
-  ),
-});
 
 const HERO_STACK_PILLS = [
   "Python",
@@ -28,6 +23,27 @@ const HERO_STACK_PILLS = [
   "PostgreSQL",
   "NumPy · Pandas",
 ];
+
+const HERO_SOCIAL_LINKS = [
+  {
+    label: "GitHub",
+    href: PERSONAL_INFO.contact.github,
+    icon: GithubIcon,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: PERSONAL_INFO.contact.linkedin,
+    icon: LinkedinIcon,
+    external: true,
+  },
+  {
+    label: "Email",
+    href: `mailto:${PERSONAL_INFO.contact.email}`,
+    icon: Mail,
+    external: false,
+  },
+] as const;
 
 export function Hero() {
   const { scrollTo, reducedMotion } = useSmoothScroll();
@@ -79,8 +95,8 @@ export function Hero() {
         className="hero-aura pointer-events-none absolute right-[10%] bottom-[8%] h-[400px] w-[400px] rounded-full bg-violet-600/16 blur-[135px]"
       />
 
-      {/* Centered Hero Grid */}
-      <div className="relative my-auto mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-4 lg:grid-cols-12 lg:gap-12">
+      {/* Centered Editorial Hero Grid */}
+      <div className="relative my-auto mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-4 lg:grid-cols-12 lg:gap-8">
         {/* Left Editorial Column */}
         <div className="z-10 min-w-0 space-y-6 lg:col-span-6">
           {/* Status Pill */}
@@ -111,7 +127,7 @@ export function Hero() {
             </p>
             <h1
               data-hero-reveal
-              className="font-display text-[clamp(2.25rem,5vw,4.35rem)] leading-[1.02] font-bold tracking-tight text-white"
+              className="font-display text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.02] font-bold tracking-tight text-white"
             >
               {PERSONAL_INFO.displayFirst}{" "}
               <span className="text-gradient-accent">
@@ -156,7 +172,7 @@ export function Hero() {
             {PERSONAL_INFO.intro}
           </p>
 
-          {/* Primary CTAs */}
+          {/* Primary CTAs + Quick Social Links */}
           <div
             data-hero-reveal
             className="flex flex-wrap items-center gap-3.5 pt-1"
@@ -181,6 +197,25 @@ export function Hero() {
               <Download className="h-4 w-4 text-blue-400" aria-hidden="true" />
               <span>Download Resume</span>
             </a>
+
+            <div className="flex items-center gap-2 pl-1">
+              {HERO_SOCIAL_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    aria-label={item.label}
+                    title={item.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#0d1018] text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           {/* Core Stack Signature Strip */}
@@ -202,10 +237,40 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right 3D Model Viewer Stage */}
-        <div className="relative lg:col-span-6">
-          <div className="relative mx-auto flex h-[500px] w-full max-w-[440px] flex-col overflow-hidden rounded-3xl border border-white/12 bg-[radial-gradient(circle_at_50%_40%,rgba(59,130,246,0.12)_0%,rgba(139,92,246,0.08)_38%,rgba(11,13,20,0.92)_75%,rgba(5,5,7,0.98)_100%)] shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:h-[570px] sm:max-w-[540px] lg:max-w-none">
-            <HeroScene reducedMotion={reducedMotion} />
+        {/* Right Editorial Studio Portrait (split cyan-blue / violet rim lighting) */}
+        <div
+          data-hero-reveal
+          className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
+        >
+          <div className="relative flex w-full max-w-[380px] items-end justify-center sm:max-w-[440px] lg:max-w-[500px]">
+            {/* Ambient split-gel neon studio glow matching the portrait rim lighting */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[18%] -left-6 h-72 w-72 rounded-full bg-cyan-500/20 blur-[110px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[22%] -right-6 h-72 w-72 rounded-full bg-violet-600/24 blur-[115px]"
+            />
+
+            {/* Crisp seamless portrait blended naturally into the #050507 dark backdrop */}
+            <div className="relative aspect-[3/4] w-full overflow-hidden [mask-image:radial-gradient(ellipse_74%_82%_at_50%_50%,black_44%,transparent_76%)]">
+              <Image
+                src="/images/puvinkumar-hero-portrait.jpg"
+                alt="Studio portrait of Puvinkumar S, Full-Stack Developer and Django Specialist"
+                width={864}
+                height={1152}
+                preload
+                fetchPriority="high"
+                sizes="(max-width: 639px) 90vw, (max-width: 1023px) 440px, 500px"
+                className="h-full w-full object-cover object-top select-none"
+              />
+              {/* Soft ground dissolve into dark Hero floor */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050507] via-[#050507]/60 to-transparent"
+              />
+            </div>
           </div>
         </div>
       </div>

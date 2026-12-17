@@ -68,7 +68,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-4 border-t border-white/8 pt-8 text-xs text-zinc-500 sm:flex-row sm:items-center">
           <p>
             © 2026 {PERSONAL_INFO.name}. Engineered with
-            Next.js, TypeScript, Tailwind CSS, GSAP, Framer Motion &amp; Three.js.
+            Next.js, TypeScript, Tailwind CSS, GSAP &amp; Framer Motion.
           </p>
           <p className="font-mono text-zinc-400">
             {PERSONAL_INFO.location} · {PERSONAL_INFO.experienceLabel} Experience
