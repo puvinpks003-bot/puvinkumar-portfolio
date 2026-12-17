@@ -257,8 +257,8 @@ export function Hero() {
             <div className="relative aspect-[3/4] w-full overflow-hidden [mask-image:radial-gradient(ellipse_76%_84%_at_50%_49%,black_48%,transparent_79%)]">
               <div className="show-in-dark h-full w-full">
                 <Image
-                  src="/images/puvinkumar-hero-portrait-dark-v2.jpg"
-                  alt="Studio portrait of Puvinkumar S with radiant studio lighting wearing a crisp white button-down shirt"
+                  src="/images/puvinkumar-hero-portrait-dark-v3.jpg"
+                  alt="Studio portrait of Puvinkumar S wearing a striped collared button-down shirt against dark studio lighting"
                   width={864}
                   height={1152}
                   loading="eager"
@@ -269,8 +269,8 @@ export function Hero() {
               </div>
               <div className="show-in-light h-full w-full">
                 <Image
-                  src="/images/puvinkumar-hero-portrait-light-v2.jpg"
-                  alt="Editorial daylight studio portrait of Puvinkumar S with bright lighting wearing a deep navy button-down shirt"
+                  src="/images/puvinkumar-hero-portrait-light-v3.jpg"
+                  alt="Studio portrait of Puvinkumar S wearing a striped collared button-down shirt against a clean light backdrop"
                   width={864}
                   height={1152}
                   loading="eager"
