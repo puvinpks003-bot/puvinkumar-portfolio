@@ -76,7 +76,7 @@ export function Process() {
         <div data-process-grid className="relative">
           <div
             aria-hidden="true"
-            className="mb-6 hidden h-px w-full bg-white/10 lg:block"
+            className="mb-6 hidden h-px w-full bg-line lg:block"
           >
             <div
               ref={beamRef}
@@ -93,16 +93,16 @@ export function Process() {
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     aria-pressed={isActive}
-                    className={`group flex h-full w-full flex-col justify-between rounded-2xl border p-4 text-left transition-colors ${
+                    className={`surface-card group flex h-full w-full flex-col justify-between rounded-2xl border p-4 text-left transition-colors ${
                       isActive
-                        ? "border-blue-400/60 bg-[#101422]"
-                        : "border-white/10 bg-[#0b0c10] hover:border-white/25 hover:bg-[#0e1017]"
+                        ? "border-accent-pill-border bg-surface-elevated"
+                        : "border-line bg-surface hover:border-line-strong hover:bg-surface-card-hover"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-mono text-xs ${
-                          isActive ? "text-blue-300" : "text-zinc-500"
+                          isActive ? "text-accent-text" : "text-ink-faint"
                         }`}
                       >
                         {stage.step}
@@ -111,17 +111,17 @@ export function Process() {
                         aria-hidden="true"
                         className={`h-2 w-2 rounded-full transition-colors ${
                           isActive
-                            ? "bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.9)]"
-                            : "bg-zinc-700 group-hover:bg-zinc-500"
+                            ? "bg-accent shadow-[0_0_10px_rgba(59,130,246,0.9)]"
+                            : "bg-line-strong group-hover:bg-ink-muted"
                         }`}
                       />
                     </div>
 
                     <div className="mt-5">
-                      <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
+                      <h3 className="font-display text-sm font-bold leading-snug text-ink sm:text-base">
                         {stage.title}
                       </h3>
-                      <p className="mt-1 font-mono text-[10px] tracking-wider text-zinc-500 uppercase">
+                      <p className="mt-1 font-mono text-[10px] tracking-wider text-ink-faint uppercase">
                         {idx < PROCESS_STAGES.length - 1 ? "Next →" : "Live"}
                       </p>
                     </div>
@@ -137,13 +137,13 @@ export function Process() {
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
-            className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#0b0c10] p-6 sm:flex-row sm:items-center sm:p-8"
+            className="surface-card mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:p-8"
           >
             <div className="max-w-2xl space-y-2">
-              <div className="font-mono text-xs tracking-widest text-blue-300 uppercase">
+              <div className="font-mono text-xs tracking-widest text-accent-text uppercase">
                 Stage {currentStage.step} · {currentStage.title}
               </div>
-              <p className="text-base leading-relaxed text-zinc-300">
+              <p className="text-base leading-relaxed text-ink-secondary">
                 {currentStage.summary}
               </p>
             </div>
@@ -152,7 +152,7 @@ export function Process() {
               {currentStage.deliverables.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-white/10 bg-[#121624] px-3 py-1.5 font-mono text-xs text-zinc-200"
+                  className="rounded-lg border border-line bg-surface-subtle px-3 py-1.5 font-mono text-xs text-ink-secondary"
                 >
                   {item}
                 </span>

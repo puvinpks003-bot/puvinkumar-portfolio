@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/providers/LenisProvider";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about", id: "about" },
@@ -101,8 +102,8 @@ export function Navbar() {
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-colors duration-300 sm:px-6 ${
           scrolled
-            ? "border-white/12 bg-[#08090e]/88 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
-            : "border-white/6 bg-[#08090e]/45 backdrop-blur-sm"
+            ? "border-line bg-surface-nav backdrop-blur-md shadow-[var(--theme-nav-shadow)]"
+            : "border-line-subtle bg-surface-nav-top backdrop-blur-sm"
         }`}
       >
         <Link
@@ -110,14 +111,14 @@ export function Navbar() {
           className="group flex items-center gap-3 rounded-lg py-1 pr-2"
           aria-label="Puvin Kumar S home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-400/30 bg-gradient-to-br from-blue-500/20 to-violet-500/20 font-display text-sm font-bold tracking-tight text-white transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-pill-border bg-gradient-to-br from-blue-600 to-violet-600 font-display text-sm font-bold tracking-tight text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
             PK
           </span>
           <span className="hidden flex-col sm:flex">
-            <span className="font-display text-sm font-semibold tracking-tight text-white">
+            <span className="font-display text-sm font-semibold tracking-tight text-ink">
               {PERSONAL_INFO.name}
             </span>
-            <span className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+            <span className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
               Django Specialist
             </span>
           </span>
@@ -133,15 +134,15 @@ export function Navbar() {
                 onClick={(e) => handleNavClick(e, item.href, item.id)}
                 className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "text-white"
-                    : "text-zinc-400 hover:bg-white/6 hover:text-white"
+                    ? "text-ink"
+                    : "text-ink-muted hover:bg-surface-chip hover:text-ink"
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-lg border border-blue-400/25 bg-blue-500/10"
+                    className="absolute inset-0 -z-10 rounded-lg border border-accent-pill-border bg-accent-pill-bg"
                     transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   />
                 )}
@@ -150,11 +151,13 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+
           <a
             href={PERSONAL_INFO.resumeUrl}
             download={PERSONAL_INFO.resumeFilename}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-blue-400/35 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-200 transition-colors hover:border-blue-400/70 hover:bg-blue-500/20 hover:text-white sm:text-sm"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-accent-pill-border bg-accent-pill-bg px-3.5 py-2 text-xs font-semibold text-accent-pill-text transition-colors hover:border-accent hover:bg-blue-600 hover:text-white sm:text-sm"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
@@ -166,7 +169,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-200 transition-colors hover:border-white/25 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface-chip text-ink-secondary transition-colors hover:border-line-strong hover:text-ink lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -186,7 +189,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/12 bg-[#0b0c10]/95 p-4 backdrop-blur-md lg:hidden"
+            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-line bg-surface-overlay p-4 shadow-lg backdrop-blur-md lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -200,10 +203,10 @@ export function Navbar() {
                         setMobileOpen(false);
                       }
                     }}
-                    className="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-zinc-200 transition-colors hover:bg-white/6 hover:text-white"
+                    className="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-ink-secondary transition-colors hover:bg-surface-chip hover:text-ink"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-xs text-zinc-500">→</span>
+                    <span className="font-mono text-xs text-ink-faint">→</span>
                   </Link>
                 </li>
               ))}

@@ -65,19 +65,19 @@ export function Preloader() {
             y: "-100%",
             transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050507] px-6 py-8 sm:px-12 sm:py-10"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-canvas px-6 py-8 sm:px-12 sm:py-10"
           role="status"
           aria-live="polite"
           aria-label={`Loading portfolio: ${progress}%`}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs tracking-[0.24em] text-zinc-400 uppercase">
+            <span className="font-mono text-xs tracking-[0.24em] text-ink-muted uppercase">
               Puvinkumar S · Portfolio
             </span>
             <button
               type="button"
               onClick={dismiss}
-              className="rounded-full border border-white/10 px-3 py-1 font-mono text-xs text-zinc-400 transition-colors hover:border-blue-400/50 hover:text-white"
+              className="rounded-full border border-line px-3 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-accent-pill-border hover:text-ink"
             >
               Skip
             </button>
@@ -101,7 +101,7 @@ export function Preloader() {
                   width="84"
                   height="84"
                   rx="20"
-                  stroke="rgba(255,255,255,0.12)"
+                  stroke="var(--theme-line)"
                   strokeWidth="1.5"
                 />
                 <motion.path
@@ -128,13 +128,13 @@ export function Preloader() {
             </div>
 
             <div className="w-full max-w-xs space-y-2">
-              <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-[2px] w-full overflow-hidden rounded-full bg-line">
                 <div
                   className="h-full bg-gradient-to-r from-blue-500 via-blue-400 to-violet-500 transition-[width] duration-75"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+              <div className="flex items-center justify-between font-mono text-[11px] tracking-widest text-ink-muted uppercase">
                 <span>Initializing Systems</span>
                 <span>Django · Full-Stack</span>
               </div>
@@ -142,10 +142,10 @@ export function Preloader() {
           </div>
 
           <div className="flex items-end justify-between">
-            <span className="font-mono text-xs text-zinc-500">INDIA · 4 YRS 10 MOS EXP</span>
-            <span className="font-display text-5xl font-bold tracking-tight text-white tabular-nums sm:text-7xl">
+            <span className="font-mono text-xs text-ink-faint">INDIA · 4 YRS 10 MOS EXP</span>
+            <span className="font-display text-5xl font-bold tracking-tight text-ink tabular-nums sm:text-7xl">
               {String(progress).padStart(3, "0")}
-              <span className="ml-1 text-2xl text-blue-400 sm:text-3xl">%</span>
+              <span className="ml-1 text-2xl text-accent sm:text-3xl">%</span>
             </span>
           </div>
         </motion.div>

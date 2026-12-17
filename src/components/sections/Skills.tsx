@@ -72,14 +72,14 @@ export function Skills() {
                 onClick={() => setSelectedCategory(category)}
                 className={`relative min-h-[42px] rounded-xl border px-4 py-2 font-mono text-xs tracking-wide transition-colors ${
                   active
-                    ? "border-blue-400/50 text-white"
-                    : "border-white/10 bg-[#0b0c10] text-zinc-400 hover:border-white/25 hover:text-zinc-200"
+                    ? "border-accent-pill-border text-ink"
+                    : "border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="skill-filter-pill"
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-blue-600/25 to-violet-600/25"
+                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-blue-500/20 to-violet-500/20"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -101,17 +101,17 @@ export function Skills() {
               initial={reducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
-              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0c10] p-5 transition-colors hover:border-blue-400/40 hover:bg-[#0f1119]"
+              className="surface-card group flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent-pill-border hover:bg-surface-card-hover"
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-lg font-semibold text-white transition-colors group-hover:text-blue-300">
+                <h3 className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-accent">
                   {skill.name}
                 </h3>
-                <span className="rounded-md border border-white/8 bg-white/4 px-2 py-0.5 font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+                <span className="rounded-md border border-line-subtle bg-surface-chip px-2 py-0.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                   {skill.category.split(" ")[0]}
                 </span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {skill.summary}
               </p>
             </motion.div>

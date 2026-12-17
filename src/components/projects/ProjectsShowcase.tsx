@@ -106,27 +106,27 @@ export function ProjectsShowcase() {
         {/* Header Bar */}
         <div className="mx-auto mb-8 flex w-full max-w-7xl flex-col gap-5 px-6 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-blue-400 uppercase">
-              <span className="rounded-md border border-blue-400/25 bg-blue-500/10 px-2 py-0.5 text-blue-300">
+            <div className="flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-accent uppercase">
+              <span className="rounded-md border border-accent-pill-border bg-accent-pill-bg px-2 py-0.5 text-accent-text">
                 04
               </span>
               <span>Featured Projects</span>
             </div>
-            <h2 className="font-display text-3xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl">
+            <h2 className="font-display text-3xl leading-[1.08] font-bold tracking-tight text-ink sm:text-5xl">
               Production systems &amp; architecture.
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 lg:flex-col lg:items-end">
-            <p className="max-w-md text-sm text-zinc-400 lg:text-right">
+            <p className="max-w-md text-sm text-ink-muted lg:text-right">
               Inspect architecture layers, responsibilities, and database flows via quick modal or full case study pages.
             </p>
             <div className="hidden items-center gap-3 lg:flex">
-              <span className="font-mono text-xs text-zinc-400 tabular-nums">
+              <span className="font-mono text-xs text-ink-muted tabular-nums">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                 {String(PROJECTS.length).padStart(2, "0")}
               </span>
-              <div className="h-1 w-32 overflow-hidden rounded-full bg-white/10">
+              <div className="h-1 w-32 overflow-hidden rounded-full bg-line">
                 <div
                   className="h-full bg-gradient-to-r from-blue-500 to-violet-500 transition-[width] duration-100"
                   style={{ width: `${Math.max(12, progress * 100)}%` }}
@@ -144,20 +144,20 @@ export function ProjectsShowcase() {
           {PROJECTS.map((project, idx) => {
             const accentBorder =
               project.accent === "violet"
-                ? "hover:border-violet-400/45"
+                ? "hover:border-violet-pill-border"
                 : project.accent === "cyan"
-                  ? "hover:border-cyan-400/45"
-                  : "hover:border-blue-400/45";
+                  ? "hover:border-cyan-500/45"
+                  : "hover:border-accent-pill-border";
 
             return (
               <article
                 key={project.id}
                 data-mobile-project-card
-                className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0b0c10] p-5 transition-colors duration-300 sm:p-6 lg:w-[min(78vw,860px)] lg:shrink-0 lg:p-7 ${accentBorder}`}
+                className={`surface-card group relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-5 transition-colors duration-300 sm:p-6 lg:w-[min(78vw,860px)] lg:shrink-0 lg:p-7 ${accentBorder}`}
               >
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
                   {/* Visual Preview */}
-                  <div className="relative overflow-hidden rounded-2xl border border-white/8 bg-[#07090f] lg:col-span-7">
+                  <div className="relative overflow-hidden rounded-2xl border border-line bg-[#07090f] lg:col-span-7">
                     <Image
                       src={project.previewImage}
                       alt={project.previewAlt}
@@ -166,7 +166,7 @@ export function ProjectsShowcase() {
                       loading={idx === 0 ? "eager" : "lazy"}
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <div className="pointer-events-none absolute top-3 left-3 rounded-lg border border-white/12 bg-[#050507]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-200 backdrop-blur-sm">
+                    <div className="pointer-events-none absolute top-3 left-3 rounded-lg border border-white/15 bg-[#050507]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-200 backdrop-blur-sm">
                       {project.number}
                     </div>
                   </div>
@@ -175,19 +175,19 @@ export function ProjectsShowcase() {
                   <div className="flex flex-col justify-between space-y-5 lg:col-span-5">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-block font-mono text-[11px] tracking-wider text-blue-300 uppercase">
+                        <span className="inline-block font-mono text-[11px] tracking-wider text-accent-text uppercase">
                           {project.category}
                         </span>
                         {project.teamSize && (
-                          <span className="rounded-md border border-white/10 bg-white/4 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                          <span className="rounded-md border border-line bg-surface-chip px-2 py-0.5 font-mono text-[10px] text-ink-secondary">
                             {project.methodology ?? "Agile"} · Team {project.teamSize}
                           </span>
                         )}
                       </div>
-                      <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                      <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                         {project.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
+                      <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
                         {project.shortDescription}
                       </p>
                     </div>
@@ -196,7 +196,7 @@ export function ProjectsShowcase() {
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-white/10 bg-[#121521] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                          className="rounded-md border border-line bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
                         >
                           {tech}
                         </span>
@@ -215,7 +215,7 @@ export function ProjectsShowcase() {
 
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/12 bg-white/4 px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-blue-400/50 hover:text-white sm:text-sm"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-line bg-surface-chip px-4 py-2.5 text-xs font-semibold text-ink-secondary transition-colors hover:border-accent-pill-border hover:text-ink sm:text-sm"
                       >
                         <span>Case Study</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

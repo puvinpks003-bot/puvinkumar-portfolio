@@ -102,17 +102,17 @@ export function Hero() {
           {/* Status Pill */}
           <div
             data-hero-reveal
-            className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#0b0d14]/85 px-4 py-1.5 text-xs text-zinc-300 backdrop-blur-sm"
+            className="surface-card inline-flex flex-wrap items-center gap-2.5 rounded-full border border-line bg-surface/90 px-4 py-1.5 text-xs text-ink-secondary backdrop-blur-sm"
           >
-            <span className="inline-flex items-center gap-2 font-mono text-blue-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+            <span className="inline-flex items-center gap-2 font-mono text-accent-text">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
               {PERSONAL_INFO.experienceLabel} experience
             </span>
-            <span aria-hidden="true" className="text-zinc-600">
+            <span aria-hidden="true" className="text-ink-faint">
               ·
             </span>
-            <span className="inline-flex items-center gap-1 font-mono text-zinc-400">
-              <MapPin className="h-3 w-3 text-violet-400" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 font-mono text-ink-muted">
+              <MapPin className="h-3 w-3 text-violet-text" aria-hidden="true" />
               {PERSONAL_INFO.location}
             </span>
           </div>
@@ -121,13 +121,13 @@ export function Hero() {
           <div className="space-y-3">
             <p
               data-hero-reveal
-              className="font-mono text-xs tracking-[0.24em] text-blue-400 uppercase sm:text-sm"
+              className="font-mono text-xs tracking-[0.24em] text-accent-text uppercase sm:text-sm"
             >
               {PERSONAL_INFO.title}
             </p>
             <h1
               data-hero-reveal
-              className="font-display text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.02] font-bold tracking-tight text-white"
+              className="font-display text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.02] font-bold tracking-tight text-ink"
             >
               {PERSONAL_INFO.displayFirst}{" "}
               <span className="text-gradient-accent">
@@ -139,13 +139,13 @@ export function Hero() {
           {/* Dynamic Role Badge */}
           <div
             data-hero-reveal
-            className="inline-flex w-full max-w-md items-center gap-3 rounded-xl border border-white/10 bg-[#0b0d14]/80 px-4 py-2.5"
+            className="surface-card inline-flex w-full max-w-md items-center gap-3 rounded-xl border border-line bg-surface/85 px-4 py-2.5"
           >
             <Terminal
-              className="h-4 w-4 shrink-0 text-blue-400"
+              className="h-4 w-4 shrink-0 text-accent"
               aria-hidden="true"
             />
-            <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+            <span className="font-mono text-[11px] tracking-wider text-ink-faint uppercase">
               Focus
             </span>
             <div className="relative h-6 flex-1 overflow-hidden">
@@ -156,7 +156,7 @@ export function Hero() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="block truncate font-mono text-sm font-medium text-blue-200"
+                  className="block truncate font-mono text-sm font-medium text-accent-pill-text"
                 >
                   {PERSONAL_INFO.dynamicRoles[roleIndex]}
                 </motion.span>
@@ -167,7 +167,7 @@ export function Hero() {
           {/* Intro Statement */}
           <p
             data-hero-reveal
-            className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-relaxed"
+            className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg sm:leading-relaxed"
           >
             {PERSONAL_INFO.intro}
           </p>
@@ -192,9 +192,9 @@ export function Hero() {
             <a
               href={PERSONAL_INFO.resumeUrl}
               download={PERSONAL_INFO.resumeFilename}
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/15 bg-[#0d1018] px-6 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-blue-400/50 hover:bg-[#141826]"
+              className="surface-card inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent-pill-border hover:bg-surface-elevated"
             >
-              <Download className="h-4 w-4 text-blue-400" aria-hidden="true" />
+              <Download className="h-4 w-4 text-accent" aria-hidden="true" />
               <span>Download Resume</span>
             </a>
 
@@ -209,7 +209,7 @@ export function Hero() {
                     rel={item.external ? "noopener noreferrer" : undefined}
                     aria-label={item.label}
                     title={item.label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#0d1018] text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-white"
+                    className="surface-card inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-pill-border hover:bg-accent-pill-bg hover:text-ink"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -221,15 +221,15 @@ export function Hero() {
           {/* Core Stack Signature Strip */}
           <div
             data-hero-reveal
-            className="flex flex-wrap items-center gap-2 border-t border-white/8 pt-5"
+            className="flex flex-wrap items-center gap-2 border-t border-line-subtle pt-5"
           >
-            <span className="mr-1 font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+            <span className="mr-1 font-mono text-[10px] tracking-widest text-ink-faint uppercase">
               Core Stack
             </span>
             {HERO_STACK_PILLS.map((pill) => (
               <span
                 key={pill}
-                className="rounded-md border border-white/8 bg-[#0b0d14] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                className="rounded-md border border-line-subtle bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
               >
                 {pill}
               </span>
@@ -237,13 +237,13 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Editorial Studio Portrait (split cyan-blue / violet rim lighting) */}
+        {/* Right Editorial Studio Portrait (theme-matched lighting & crisp white shirt) */}
         <div
           data-hero-reveal
           className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
         >
           <div className="relative flex w-full max-w-[380px] items-end justify-center sm:max-w-[440px] lg:max-w-[500px]">
-            {/* Ambient split-gel neon studio glow matching the portrait rim lighting */}
+            {/* Ambient studio glow matching active color scheme */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-[18%] -left-6 h-72 w-72 rounded-full bg-cyan-500/20 blur-[110px]"
@@ -253,22 +253,36 @@ export function Hero() {
               className="pointer-events-none absolute top-[22%] -right-6 h-72 w-72 rounded-full bg-violet-600/24 blur-[115px]"
             />
 
-            {/* Crisp seamless portrait blended naturally into the #050507 dark backdrop */}
+            {/* Seamless theme-aware white-shirt portrait blended naturally into active canvas */}
             <div className="relative aspect-[3/4] w-full overflow-hidden [mask-image:radial-gradient(ellipse_74%_82%_at_50%_50%,black_44%,transparent_76%)]">
-              <Image
-                src="/images/puvinkumar-hero-portrait.jpg"
-                alt="Studio portrait of Puvinkumar S, Full-Stack Developer and Django Specialist"
-                width={864}
-                height={1152}
-                preload
-                fetchPriority="high"
-                sizes="(max-width: 639px) 90vw, (max-width: 1023px) 440px, 500px"
-                className="h-full w-full object-cover object-top select-none"
-              />
-              {/* Soft ground dissolve into dark Hero floor */}
+              <div className="show-in-dark h-full w-full">
+                <Image
+                  src="/images/puvinkumar-hero-portrait-dark.jpg"
+                  alt="Studio portrait of Puvinkumar S wearing a crisp white shirt against dark cyan and violet studio lighting"
+                  width={864}
+                  height={1152}
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 639px) 90vw, (max-width: 1023px) 440px, 500px"
+                  className="h-full w-full object-cover object-top select-none"
+                />
+              </div>
+              <div className="show-in-light h-full w-full">
+                <Image
+                  src="/images/puvinkumar-hero-portrait-light.jpg"
+                  alt="Editorial daylight studio portrait of Puvinkumar S wearing a crisp white shirt"
+                  width={864}
+                  height={1152}
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 639px) 90vw, (max-width: 1023px) 440px, 500px"
+                  className="h-full w-full object-cover object-top select-none"
+                />
+              </div>
+              {/* Soft ground dissolve into active canvas floor */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050507] via-[#050507]/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas via-[var(--theme-canvas-fade)] to-transparent"
               />
             </div>
           </div>
@@ -280,11 +294,11 @@ export function Hero() {
         <button
           type="button"
           onClick={() => scrollTo("#about")}
-          className="inline-flex items-center gap-2.5 rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase transition-colors hover:text-zinc-200"
+          className="inline-flex items-center gap-2.5 rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.22em] text-ink-faint uppercase transition-colors hover:text-ink"
         >
-          <span className="h-px w-6 bg-zinc-700" />
+          <span className="h-px w-6 bg-line-strong" />
           <span>Scroll to explore</span>
-          <span className="h-px w-6 bg-zinc-700" />
+          <span className="h-px w-6 bg-line-strong" />
         </button>
       </div>
     </section>

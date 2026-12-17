@@ -1,67 +1,180 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #050507;
-  --bg-charcoal: #0b0c10;
-  --bg-elevated: #11131a;
-  --bg-surface: #161923;
-  --text-primary: #f4f6fb;
-  --text-secondary: #a1a7b8;
-  --text-muted: #6e7588;
-  --accent-blue: #3b82f6;
-  --accent-blue-bright: #60a5fa;
-  --accent-violet: #8b5cf6;
-  --accent-violet-bright: #a78bfa;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(96, 165, 250, 0.35);
+  color-scheme: light dark;
+
+  --theme-canvas-light: #f6f8fc;
+  --theme-canvas-dark: #050507;
+  --theme-ink-light: #0b1120;
+  --theme-ink-dark: #f4f6fb;
+
+  --theme-canvas: var(--theme-canvas-light);
+  --theme-ink: var(--theme-ink-light);
+
+  @media (prefers-color-scheme: dark) {
+    --theme-canvas: var(--theme-canvas-dark);
+    --theme-ink: var(--theme-ink-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --theme-canvas: light-dark(var(--theme-canvas-light), var(--theme-canvas-dark));
+    --theme-ink: light-dark(var(--theme-ink-light), var(--theme-ink-dark));
+  }
+
+  --theme-surface: light-dark(#ffffff, #0b0c10);
+  --theme-surface-elevated: light-dark(#eef3fb, #10131e);
+  --theme-surface-subtle: light-dark(#f1f5f9, #121521);
+  --theme-surface-card-hover: light-dark(#f8fafc, #0f1119);
+  --theme-surface-field: light-dark(#ffffff, #0e1017);
+  --theme-surface-nav: light-dark(rgba(255, 255, 255, 0.9), rgba(8, 9, 14, 0.88));
+  --theme-surface-nav-top: light-dark(rgba(255, 255, 255, 0.72), rgba(8, 9, 14, 0.45));
+  --theme-surface-chip: light-dark(rgba(15, 23, 42, 0.045), rgba(255, 255, 255, 0.04));
+  --theme-surface-chip-hover: light-dark(rgba(15, 23, 42, 0.085), rgba(255, 255, 255, 0.075));
+  --theme-surface-overlay: light-dark(rgba(255, 255, 255, 0.96), rgba(11, 12, 16, 0.95));
+  --theme-canvas-fade: light-dark(rgba(246, 248, 252, 0.65), rgba(5, 5, 7, 0.6));
+
+  --theme-ink-secondary: light-dark(#334155, #d4d4d8);
+  --theme-ink-muted: light-dark(#475569, #a1a1aa);
+  --theme-ink-faint: light-dark(#64748b, #71717a);
+
+  --theme-line: light-dark(rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.1));
+  --theme-line-subtle: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.08));
+  --theme-line-strong: light-dark(rgba(15, 23, 42, 0.24), rgba(255, 255, 255, 0.24));
+
+  --theme-accent: light-dark(#2563eb, #60a5fa);
+  --theme-accent-text: light-dark(#1d4ed8, #93c5fd);
+  --theme-accent-pill-text: light-dark(#1e40af, #bfdbfe);
+  --theme-accent-pill-bg: light-dark(rgba(37, 99, 235, 0.09), rgba(59, 130, 246, 0.12));
+  --theme-accent-pill-border: light-dark(rgba(37, 99, 235, 0.28), rgba(96, 165, 250, 0.3));
+
+  --theme-violet: light-dark(#7c3aed, #a78bfa);
+  --theme-violet-text: light-dark(#6d28d9, #c4b5fd);
+  --theme-violet-pill-text: light-dark(#5b21b6, #ddd6fe);
+  --theme-violet-pill-bg: light-dark(rgba(124, 58, 237, 0.09), rgba(139, 92, 246, 0.12));
+  --theme-violet-pill-border: light-dark(rgba(124, 58, 237, 0.26), rgba(167, 139, 250, 0.28));
+
+  --theme-status-success-text: light-dark(#047857, #a7f3d0);
+  --theme-status-success-bg: light-dark(rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.1));
+  --theme-status-success-border: light-dark(rgba(5, 150, 105, 0.35), rgba(52, 211, 153, 0.35));
+
+  --theme-status-error-text: light-dark(#b91c1c, #fecaca);
+  --theme-status-error-bg: light-dark(rgba(220, 38, 38, 0.08), rgba(239, 68, 68, 0.1));
+  --theme-status-error-border: light-dark(rgba(220, 38, 38, 0.35), rgba(248, 113, 113, 0.35));
+
+  --theme-grid-line: light-dark(rgba(15, 23, 42, 0.045), rgba(255, 255, 255, 0.03));
+  --theme-card-shadow: light-dark(0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 0 0 0 transparent);
+  --theme-nav-shadow: light-dark(0 12px 32px rgba(15, 23, 42, 0.08), 0 12px 40px rgba(0, 0, 0, 0.6));
+
+  --scrollbar-track: light-dark(#e2e8f0, #050507);
+  --scrollbar-thumb: light-dark(#94a3b8, #232736);
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--theme-accent);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 }
 
 @theme inline {
-  --color-background: var(--bg-obsidian);
-  --color-foreground: var(--text-primary);
+  --color-background: var(--theme-canvas);
+  --color-foreground: var(--theme-ink);
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-surface-subtle: var(--theme-surface-subtle);
+  --color-surface-card-hover: var(--theme-surface-card-hover);
+  --color-surface-nav: var(--theme-surface-nav);
+  --color-surface-nav-top: var(--theme-surface-nav-top);
+  --color-surface-chip: var(--theme-surface-chip);
+  --color-surface-chip-hover: var(--theme-surface-chip-hover);
+  --color-surface-overlay: var(--theme-surface-overlay);
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-faint: var(--theme-ink-faint);
+  --color-line: var(--theme-line);
+  --color-line-subtle: var(--theme-line-subtle);
+  --color-line-strong: var(--theme-line-strong);
+  --color-accent: var(--theme-accent);
+  --color-accent-text: var(--theme-accent-text);
+  --color-accent-pill-text: var(--theme-accent-pill-text);
+  --color-accent-pill-bg: var(--theme-accent-pill-bg);
+  --color-accent-pill-border: var(--theme-accent-pill-border);
+  --color-violet-accent: var(--theme-violet);
+  --color-violet-text: var(--theme-violet-text);
+  --color-violet-pill-text: var(--theme-violet-pill-text);
+  --color-violet-pill-bg: var(--theme-violet-pill-bg);
+  --color-violet-pill-border: var(--theme-violet-pill-border);
   --font-display: var(--font-syne);
   --font-sans: var(--font-jakarta);
   --font-mono: var(--font-jetbrains-mono);
 }
 
 html {
-  background-color: var(--bg-obsidian);
-  color: var(--text-primary);
-  color-scheme: dark;
+  background-color: var(--theme-canvas);
+  color: var(--theme-ink);
   scroll-behavior: auto;
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-primary);
+  background-color: var(--theme-canvas);
+  color: var(--theme-ink);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
-/* Custom sleek dark scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Theme-conditional visibility synced with <meta name="color-scheme"> and OS preference */
+@media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .show-in-dark {
+    display: none;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #050507;
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .show-in-light {
+    display: none;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: #232736;
-  border-radius: 9999px;
-  border: 2px solid #050507;
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .show-in-light {
+  display: none;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+:root:has(> head > meta[name="color-scheme"][content="light"]) .show-in-dark {
+  display: none;
+}
+
+/* Fallback scrollbar styling only for browsers lacking scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-accent);
+  }
 }
 
 /* Accessible focus indicator */
 :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #60a5fa;
+  outline: 2px solid var(--theme-accent);
   outline-offset: 3px;
 }
 
@@ -84,14 +197,14 @@ dialog.project-dialog {
   max-width: min(1040px, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--theme-line);
   border-radius: 1.25rem;
-  background-color: #0b0c10;
-  color: var(--text-primary);
+  background-color: var(--theme-surface);
+  color: var(--theme-ink);
   padding: 0;
   box-shadow:
-    0 32px 80px -16px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(59, 130, 246, 0.14);
+    0 32px 80px -16px light-dark(rgba(15, 23, 42, 0.22), rgba(0, 0, 0, 0.85)),
+    0 0 0 1px light-dark(rgba(37, 99, 235, 0.14), rgba(59, 130, 246, 0.14));
 }
 
 dialog.project-dialog:modal {
@@ -99,7 +212,7 @@ dialog.project-dialog:modal {
 }
 
 dialog.project-dialog::backdrop {
-  background: rgba(3, 4, 7, 0.82);
+  background: light-dark(rgba(15, 23, 42, 0.45), rgba(3, 4, 7, 0.82));
   backdrop-filter: blur(10px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -134,30 +247,30 @@ dialog.project-dialog::backdrop {
   font: inherit;
   font-size: max(1rem, 1em);
   min-height: 48px;
-  background-color: #0e1017;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: var(--text-primary);
+  background-color: var(--theme-surface-field);
+  border: 1px solid var(--theme-line);
+  color: var(--theme-ink);
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease;
 }
 
 .field-control:hover {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--theme-line-strong);
 }
 
 .field-control:focus {
-  border-color: #60a5fa;
+  border-color: var(--theme-accent);
   outline: none;
 }
 
 .field-control:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #f87171;
-  background-color: rgba(248, 113, 113, 0.06);
+  border-color: light-dark(#dc2626, #f87171);
+  background-color: light-dark(rgba(220, 38, 38, 0.05), rgba(248, 113, 113, 0.06));
 }
 
 .field-control:is(:user-valid, .user-valid-fallback) {
-  border-color: rgba(52, 211, 153, 0.55);
+  border-color: light-dark(rgba(5, 150, 105, 0.6), rgba(52, 211, 153, 0.55));
 }
 
 .field-error {
@@ -171,13 +284,18 @@ dialog.project-dialog::backdrop {
 /* Architectural editorial grid & ambient lighting */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(120deg, #f4f6fb 15%, #60a5fa 55%, #a78bfa 95%);
+  background: linear-gradient(
+    120deg,
+    light-dark(#0f172a, #f4f6fb) 10%,
+    light-dark(#2563eb, #60a5fa) 55%,
+    light-dark(#7c3aed, #a78bfa) 95%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -188,11 +306,15 @@ dialog.project-dialog::backdrop {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.12) 20%,
-    rgba(96, 165, 250, 0.28) 50%,
-    rgba(255, 255, 255, 0.12) 80%,
+    var(--theme-line) 20%,
+    light-dark(rgba(37, 99, 235, 0.3), rgba(96, 165, 250, 0.28)) 50%,
+    var(--theme-line) 80%,
     transparent
   );
+}
+
+.surface-card {
+  box-shadow: var(--theme-card-shadow);
 }
 
 /* Subtle hero radial aura animation opted in only for non-reduced motion */

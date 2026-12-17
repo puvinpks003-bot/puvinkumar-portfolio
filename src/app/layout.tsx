@@ -25,8 +25,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#050507" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -75,9 +77,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#050507] text-[#f4f6fb] selection:bg-blue-500/30 selection:text-blue-100">
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-full bg-canvas text-ink selection:bg-blue-500/25 selection:text-ink">
         <a
           href="#main-content"
           className="visually-hidden fixed top-4 left-4 z-[100] rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg"

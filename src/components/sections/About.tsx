@@ -69,13 +69,13 @@ export function About() {
           {/* Biography + Career Journey Timeline */}
           <div className="space-y-10 lg:col-span-7">
             <div data-about-card className="space-y-5">
-              <h3 className="font-display text-2xl leading-snug font-semibold text-white sm:text-3xl">
+              <h3 className="font-display text-2xl leading-snug font-semibold text-ink sm:text-3xl">
                 {ABOUT_STORY.headline}
               </h3>
               {ABOUT_STORY.paragraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="text-base leading-relaxed text-zinc-300 sm:text-lg"
+                  className="text-base leading-relaxed text-ink-secondary sm:text-lg"
                 >
                   {paragraph}
                 </p>
@@ -85,16 +85,16 @@ export function About() {
             {/* Compact Animated Career Journey Timeline */}
             <div
               data-about-timeline
-              className="relative space-y-6 border-t border-white/8 pt-8"
+              className="relative space-y-6 border-t border-line-subtle pt-8"
             >
-              <div className="font-mono text-xs tracking-[0.2em] text-zinc-400 uppercase">
+              <div className="font-mono text-xs tracking-[0.2em] text-ink-muted uppercase">
                 Career Trajectory
               </div>
               <div className="relative pl-7">
                 <div
                   data-about-line
                   aria-hidden="true"
-                  className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-blue-500 via-violet-500 to-zinc-700"
+                  className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-blue-500 via-violet-500 to-line-strong"
                 />
                 <ol className="space-y-6">
                   {careerMilestones.map((item) => (
@@ -105,21 +105,21 @@ export function About() {
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute top-1.5 -left-[25px] h-2.5 w-2.5 rounded-full border border-blue-300 bg-[#050507]"
+                        className="absolute top-1.5 -left-[25px] h-2.5 w-2.5 rounded-full border border-accent bg-canvas"
                       />
                       <div>
-                        <span className="font-display text-base font-semibold text-white">
+                        <span className="font-display text-base font-semibold text-ink">
                           {item.company}
                         </span>
                         {item.location && (
-                          <span className="ml-1.5 font-mono text-xs text-zinc-400">
+                          <span className="ml-1.5 font-mono text-xs text-ink-muted">
                             ({item.location})
                           </span>
                         )}
-                        <span className="mx-2 text-zinc-600">—</span>
-                        <span className="text-sm text-zinc-300">{item.role}</span>
+                        <span className="mx-2 text-ink-faint">—</span>
+                        <span className="text-sm text-ink-secondary">{item.role}</span>
                       </div>
-                      <span className="font-mono text-xs text-blue-300/90">
+                      <span className="font-mono text-xs text-accent-text">
                         {item.period}
                       </span>
                     </li>
@@ -136,7 +136,7 @@ export function About() {
                 <div
                   key={stat.label}
                   data-about-card
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0c10] p-6 transition-colors hover:border-blue-400/40"
+                  className="surface-card group relative overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent-pill-border"
                 >
                   <div
                     aria-hidden="true"
@@ -146,13 +146,13 @@ export function About() {
                         : "bg-violet-500/15 opacity-50"
                     }`}
                   />
-                  <p className="font-mono text-xs tracking-wider text-zinc-400 uppercase">
+                  <p className="font-mono text-xs tracking-wider text-ink-muted uppercase">
                     {stat.label}
                   </p>
-                  <p className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  <p className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                     {stat.value}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     {stat.detail}
                   </p>
                 </div>
@@ -161,36 +161,36 @@ export function About() {
 
             <div
               data-about-card
-              className="rounded-2xl border border-white/10 bg-[#0b0c10] p-6"
+              className="surface-card rounded-2xl border border-line bg-surface p-6"
             >
-              <p className="font-mono text-xs tracking-[0.2em] text-blue-300 uppercase">
+              <p className="font-mono text-xs tracking-[0.2em] text-accent-text uppercase">
                 Education &amp; Certification
               </p>
               <div className="mt-4 space-y-4">
-                <div className="border-b border-white/8 pb-4">
+                <div className="border-b border-line-subtle pb-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="font-display text-base font-semibold text-white">
+                    <h4 className="font-display text-base font-semibold text-ink">
                       {ABOUT_STORY.education.degree}
                     </h4>
-                    <span className="rounded-md border border-blue-400/25 bg-blue-500/10 px-2 py-0.5 font-mono text-[11px] text-blue-200">
+                    <span className="rounded-md border border-accent-pill-border bg-accent-pill-bg px-2 py-0.5 font-mono text-[11px] text-accent-pill-text">
                       {ABOUT_STORY.education.score}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-zinc-400">
+                  <p className="mt-1 text-sm text-ink-muted">
                     {ABOUT_STORY.education.institution}
                   </p>
                 </div>
 
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="font-display text-base font-semibold text-white">
+                    <h4 className="font-display text-base font-semibold text-ink">
                       {ABOUT_STORY.certification.title}
                     </h4>
-                    <span className="font-mono text-xs text-violet-300">
+                    <span className="font-mono text-xs text-violet-text">
                       {ABOUT_STORY.certification.year}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-zinc-400">
+                  <p className="mt-1 text-sm text-ink-muted">
                     Certified by {ABOUT_STORY.certification.issuer}
                   </p>
                 </div>

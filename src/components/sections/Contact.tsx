@@ -247,25 +247,25 @@ export function Contact() {
           <div className="space-y-6 lg:col-span-5">
             <div
               data-contact-reveal
-              className="rounded-3xl border border-white/10 bg-[#0b0c10] p-7"
+              className="surface-card rounded-3xl border border-line bg-surface p-7"
             >
-              <p className="font-mono text-xs tracking-[0.2em] text-blue-400 uppercase">
+              <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
                 Direct Channels
               </p>
 
               <div className="mt-6 space-y-4">
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-[#10131c] p-4">
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-line-subtle bg-surface-elevated p-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/12 text-blue-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-pill-bg text-accent-text">
                       <Mail className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+                      <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                         Email
                       </p>
                       <a
                         href={`mailto:${PERSONAL_INFO.contact.email}`}
-                        className="block truncate text-sm font-medium text-white hover:text-blue-300"
+                        className="block truncate text-sm font-medium text-ink hover:text-accent"
                       >
                         {PERSONAL_INFO.contact.email}
                       </a>
@@ -275,10 +275,10 @@ export function Contact() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/4 text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-white"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-chip text-ink-secondary transition-colors hover:border-accent-pill-border hover:text-ink"
                   >
                     {copied ? (
-                      <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                      <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
                     ) : (
                       <Copy className="h-4 w-4" aria-hidden="true" />
                     )}
@@ -287,74 +287,74 @@ export function Contact() {
 
                 <a
                   href={PERSONAL_INFO.contact.phoneHref}
-                  className="flex min-h-[56px] items-center justify-between rounded-2xl border border-white/8 bg-[#10131c] p-4 transition-colors hover:border-blue-400/40"
+                  className="flex min-h-[56px] items-center justify-between rounded-2xl border border-line-subtle bg-surface-elevated p-4 transition-colors hover:border-accent-pill-border"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/12 text-blue-300">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-pill-bg text-accent-text">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+                      <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                         Phone
                       </p>
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-ink">
                         {PERSONAL_INFO.contact.phone}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                 </a>
 
                 <a
                   href={PERSONAL_INFO.contact.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[56px] items-center justify-between rounded-2xl border border-white/8 bg-[#10131c] p-4 transition-colors hover:border-blue-400/40"
+                  className="flex min-h-[56px] items-center justify-between rounded-2xl border border-line-subtle bg-surface-elevated p-4 transition-colors hover:border-accent-pill-border"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/12 text-blue-300">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-pill-bg text-accent-text">
                       <LinkedinIcon />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+                      <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                         LinkedIn
                       </p>
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-ink">
                         {PERSONAL_INFO.name}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                 </a>
 
                 <a
                   href={PERSONAL_INFO.contact.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[56px] items-center justify-between rounded-2xl border border-white/8 bg-[#10131c] p-4 transition-colors hover:border-violet-400/40"
+                  className="flex min-h-[56px] items-center justify-between rounded-2xl border border-line-subtle bg-surface-elevated p-4 transition-colors hover:border-violet-pill-border"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/12 text-violet-300">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-pill-bg text-violet-text">
                       <GithubIcon />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+                      <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                         GitHub
                       </p>
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-ink">
                         @puvinpks003-bot · Repositories
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="mt-6 border-t border-white/8 pt-6">
+              <div className="mt-6 border-t border-line-subtle pt-6">
                 <a
                   href={PERSONAL_INFO.resumeUrl}
                   download={PERSONAL_INFO.resumeFilename}
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-white/6 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-600"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-surface-chip px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-blue-600 hover:bg-blue-600 hover:text-white"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume (PDF)</span>
@@ -370,15 +370,15 @@ export function Contact() {
               onSubmit={handleSubmit}
               noValidate
               aria-labelledby="contact-form-heading"
-              className="rounded-3xl border border-white/10 bg-[#0b0c10] p-7 sm:p-9"
+              className="surface-card rounded-3xl border border-line bg-surface p-7 sm:p-9"
             >
               <h3
                 id="contact-form-heading"
-                className="font-display text-2xl font-bold text-white"
+                className="font-display text-2xl font-bold text-ink"
               >
                 Send a message
               </h3>
-              <p className="mt-1.5 text-sm text-zinc-400">
+              <p className="mt-1.5 text-sm text-ink-muted">
                 Share project scope, engineering team needs, or role details.
               </p>
 
@@ -387,9 +387,9 @@ export function Contact() {
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="text-sm font-medium text-zinc-200"
+                      className="text-sm font-medium text-ink-secondary"
                     >
-                      Full name <span aria-hidden="true" className="text-blue-400">*</span>
+                      Full name <span aria-hidden="true" className="text-accent">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -404,11 +404,11 @@ export function Contact() {
                       onBlur={handleFieldBlur}
                       onInput={handleFieldInput}
                       placeholder="Your name"
-                      className="field-control w-full rounded-xl px-4 py-3"
+                      className="field-control w-full rounded-xl px-4 py-3 placeholder:text-ink-faint"
                     />
                     <div
                       id="contact-name-error"
-                      className="field-error items-center gap-1.5 text-xs text-red-400"
+                      className="field-error items-center gap-1.5 text-xs text-[var(--theme-status-error-text)]"
                     >
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>Please enter your name (at least 2 characters).</span>
@@ -418,12 +418,12 @@ export function Contact() {
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="text-sm font-medium text-zinc-200"
+                      className="text-sm font-medium text-ink-secondary"
                     >
                       Email address{" "}
-                      <span aria-hidden="true" className="text-blue-400">*</span>
+                      <span aria-hidden="true" className="text-accent">*</span>
                     </label>
-                    <span id="contact-email-hint" className="text-xs text-zinc-400">
+                    <span id="contact-email-hint" className="text-xs text-ink-muted">
                       Format: you@example.com
                     </span>
                     <input
@@ -442,11 +442,11 @@ export function Contact() {
                       onBlur={handleFieldBlur}
                       onInput={handleFieldInput}
                       placeholder="you@company.com"
-                      className="field-control w-full rounded-xl px-4 py-3"
+                      className="field-control w-full rounded-xl px-4 py-3 placeholder:text-ink-faint"
                     />
                     <div
                       id="contact-email-error"
-                      className="field-error items-center gap-1.5 text-xs text-red-400"
+                      className="field-error items-center gap-1.5 text-xs text-[var(--theme-status-error-text)]"
                     >
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>Enter a valid email address like you@example.com.</span>
@@ -457,9 +457,9 @@ export function Contact() {
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-subject"
-                    className="text-sm font-medium text-zinc-200"
+                    className="text-sm font-medium text-ink-secondary"
                   >
-                    Subject <span aria-hidden="true" className="text-blue-400">*</span>
+                    Subject <span aria-hidden="true" className="text-accent">*</span>
                   </label>
                   <input
                     id="contact-subject"
@@ -473,11 +473,11 @@ export function Contact() {
                     onBlur={handleFieldBlur}
                     onInput={handleFieldInput}
                     placeholder="Backend engineering role / Project inquiry"
-                    className="field-control w-full rounded-xl px-4 py-3"
+                    className="field-control w-full rounded-xl px-4 py-3 placeholder:text-ink-faint"
                   />
                   <div
                     id="contact-subject-error"
-                    className="field-error items-center gap-1.5 text-xs text-red-400"
+                    className="field-error items-center gap-1.5 text-xs text-[var(--theme-status-error-text)]"
                   >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Please provide a short subject.</span>
@@ -487,11 +487,11 @@ export function Contact() {
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="text-sm font-medium text-zinc-200"
+                    className="text-sm font-medium text-ink-secondary"
                   >
-                    Message <span aria-hidden="true" className="text-blue-400">*</span>
+                    Message <span aria-hidden="true" className="text-accent">*</span>
                   </label>
-                  <span id="contact-message-hint" className="text-xs text-zinc-400">
+                  <span id="contact-message-hint" className="text-xs text-ink-muted">
                     Include timeline, system requirements, or role details.
                   </span>
                   <textarea
@@ -506,11 +506,11 @@ export function Contact() {
                     onBlur={handleFieldBlur}
                     onInput={handleFieldInput}
                     placeholder="Tell me about what you're building..."
-                    className="field-control w-full resize-y rounded-xl px-4 py-3"
+                    className="field-control w-full resize-y rounded-xl px-4 py-3 placeholder:text-ink-faint"
                   />
                   <div
                     id="contact-message-error"
-                    className="field-error items-center gap-1.5 text-xs text-red-400"
+                    className="field-error items-center gap-1.5 text-xs text-[var(--theme-status-error-text)]"
                   >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Please write a message of at least 10 characters.</span>
@@ -522,8 +522,8 @@ export function Contact() {
                     role="status"
                     className={`rounded-xl border px-4 py-3 text-sm ${
                       statusMessage.type === "success"
-                        ? "border-emerald-400/35 bg-emerald-500/10 text-emerald-200"
-                        : "border-red-400/35 bg-red-500/10 text-red-200"
+                        ? "border-[var(--theme-status-success-border)] bg-[var(--theme-status-success-bg)] text-[var(--theme-status-success-text)]"
+                        : "border-[var(--theme-status-error-border)] bg-[var(--theme-status-error-bg)] text-[var(--theme-status-error-text)]"
                     }`}
                   >
                     {statusMessage.text}

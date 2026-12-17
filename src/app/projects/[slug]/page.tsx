@@ -50,44 +50,44 @@ export default async function ProjectDetailPage({
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
   return (
-    <div className="min-h-screen bg-[#050507] text-[#f4f6fb]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
 
       <main id="main-content" className="mx-auto max-w-6xl px-6 pt-28 pb-24">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#projects"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/12 bg-[#0b0c10] px-4 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-white"
+            className="surface-card inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 font-mono text-xs text-ink-secondary transition-colors hover:border-accent-pill-border hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Projects</span>
           </Link>
 
-          <span className="font-mono text-xs tracking-widest text-blue-400 uppercase">
+          <span className="font-mono text-xs tracking-widest text-accent uppercase">
             Case Study {project.number} / {String(PROJECTS.length).padStart(2, "0")}
           </span>
         </div>
 
         <header className="space-y-5">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs tracking-[0.2em] text-blue-300 uppercase">
+            <p className="font-mono text-xs tracking-[0.2em] text-accent-text uppercase">
               {project.category}
             </p>
             {project.methodology && (
-              <span className="rounded-md border border-white/12 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+              <span className="rounded-md border border-line bg-surface-chip px-2.5 py-0.5 font-mono text-[11px] text-ink-secondary">
                 Methodology: {project.methodology}
               </span>
             )}
             {project.teamSize && (
-              <span className="rounded-md border border-white/12 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+              <span className="rounded-md border border-line bg-surface-chip px-2.5 py-0.5 font-mono text-[11px] text-ink-secondary">
                 Team Size: {project.teamSize}
               </span>
             )}
           </div>
-          <h1 className="font-display text-[clamp(1.75rem,4.6vw,3.5rem)] leading-[1.08] font-extrabold tracking-tight text-white break-words">
+          <h1 className="font-display text-[clamp(1.75rem,4.6vw,3.5rem)] leading-[1.08] font-extrabold tracking-tight text-ink break-words">
             {project.title}
           </h1>
-          <p className="max-w-3xl text-lg leading-relaxed text-zinc-300">
+          <p className="max-w-3xl text-lg leading-relaxed text-ink-secondary">
             {project.fullDescription}
           </p>
 
@@ -95,7 +95,7 @@ export default async function ProjectDetailPage({
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-lg border border-blue-400/25 bg-blue-500/10 px-3 py-1.5 font-mono text-xs text-blue-200"
+                className="rounded-lg border border-accent-pill-border bg-accent-pill-bg px-3 py-1.5 font-mono text-xs text-accent-pill-text"
               >
                 {tech}
               </span>
@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({
           </div>
         </header>
 
-        <div className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#07090f] shadow-2xl">
+        <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-[#07090f] shadow-2xl">
           <Image
             src={project.previewImage}
             alt={project.previewAlt}
@@ -115,19 +115,19 @@ export default async function ProjectDetailPage({
         </div>
 
         <section className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-[#0b0c10] p-7">
-            <h2 className="font-mono text-xs tracking-[0.2em] text-blue-300 uppercase">
+          <div className="surface-card rounded-2xl border border-line bg-surface p-7">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-accent-text uppercase">
               My Responsibilities
             </h2>
             <ul className="mt-5 space-y-3.5">
               {project.responsibilities.map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary sm:text-base"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                   />
                   <span>{item}</span>
                 </li>
@@ -135,19 +135,19 @@ export default async function ProjectDetailPage({
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0b0c10] p-7">
-            <h2 className="font-mono text-xs tracking-[0.2em] text-violet-300 uppercase">
+          <div className="surface-card rounded-2xl border border-line bg-surface p-7">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-violet-text uppercase">
               Key Features
             </h2>
             <ul className="mt-5 space-y-3.5">
               {project.keyFeatures.map((feature, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary sm:text-base"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-accent"
                   />
                   <span>{feature}</span>
                 </li>
@@ -157,8 +157,8 @@ export default async function ProjectDetailPage({
         </section>
 
         <section className="mt-12 space-y-5">
-          <div className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-zinc-400 uppercase">
-            <Layers className="h-4 w-4 text-blue-400" aria-hidden="true" />
+          <div className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-muted uppercase">
+            <Layers className="h-4 w-4 text-accent" aria-hidden="true" />
             <h2>Architecture Overview</h2>
           </div>
 
@@ -166,15 +166,15 @@ export default async function ProjectDetailPage({
             {project.architectureOverview.map((layer) => (
               <div
                 key={layer.layer}
-                className="rounded-2xl border border-white/10 bg-[#0b0c10] p-6"
+                className="surface-card rounded-2xl border border-line bg-surface p-6"
               >
-                <p className="font-mono text-xs tracking-wider text-blue-300 uppercase">
+                <p className="font-mono text-xs tracking-wider text-accent-text uppercase">
                   {layer.layer}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-white">
+                <h3 className="mt-2 font-display text-xl font-semibold text-ink">
                   {layer.components}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   {layer.notes}
                 </p>
               </div>
@@ -184,13 +184,13 @@ export default async function ProjectDetailPage({
 
         <nav
           aria-label="Project navigation"
-          className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8"
+          className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
         >
           <Link
             href={`/projects/${prevProject.slug}`}
-            className="inline-flex min-h-[48px] items-center gap-3 rounded-xl border border-white/12 bg-[#0b0c10] px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-blue-400/50 hover:text-white"
+            className="surface-card inline-flex min-h-[48px] items-center gap-3 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-medium text-ink-secondary transition-colors hover:border-accent-pill-border hover:text-ink"
           >
-            <ArrowLeft className="h-4 w-4 text-blue-400" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 text-accent" aria-hidden="true" />
             <span>
               {prevProject.number}. {prevProject.title}
             </span>
@@ -198,12 +198,12 @@ export default async function ProjectDetailPage({
 
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="inline-flex min-h-[48px] items-center gap-3 rounded-xl border border-white/12 bg-[#0b0c10] px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-blue-400/50 hover:text-white"
+            className="surface-card inline-flex min-h-[48px] items-center gap-3 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-medium text-ink-secondary transition-colors hover:border-accent-pill-border hover:text-ink"
           >
             <span>
               {nextProject.number}. {nextProject.title}
             </span>
-            <ArrowRight className="h-4 w-4 text-blue-400" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
           </Link>
         </nav>
       </main>

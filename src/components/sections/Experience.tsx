@@ -65,12 +65,12 @@ export function Experience() {
           <div className="relative pl-6 lg:col-span-5">
             <div
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-[7px] w-px bg-white/10"
+              className="absolute top-3 bottom-3 left-[7px] w-px bg-line"
             />
             <div
               ref={railRef}
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-[7px] w-px bg-gradient-to-b from-blue-400 via-violet-500 to-blue-500"
+              className="absolute top-3 bottom-3 left-[7px] w-px bg-gradient-to-b from-blue-500 via-violet-500 to-blue-500"
             />
 
             <div className="space-y-4" role="tablist" aria-label="Work experience roles">
@@ -83,37 +83,37 @@ export function Experience() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(exp.id)}
-                    className={`group relative w-full rounded-2xl border p-5 text-left transition-colors ${
+                    className={`surface-card group relative w-full rounded-2xl border p-5 text-left transition-colors ${
                       isSelected
-                        ? "border-blue-400/50 bg-[#10131e]"
-                        : "border-white/10 bg-[#0b0c10] hover:border-white/25 hover:bg-[#0e1017]"
+                        ? "border-accent-pill-border bg-surface-elevated"
+                        : "border-line bg-surface hover:border-line-strong hover:bg-surface-card-hover"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       className={`absolute top-7 -left-[23px] h-3 w-3 rounded-full border-2 transition-colors ${
                         isSelected
-                          ? "border-blue-300 bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.9)]"
-                          : "border-zinc-500 bg-[#050507] group-hover:border-zinc-300"
+                          ? "border-accent-text bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.9)]"
+                          : "border-ink-faint bg-canvas group-hover:border-ink-muted"
                       }`}
                     />
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-blue-300">
+                      <span className="font-mono text-xs text-accent-text">
                         {exp.period}
                       </span>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+                      <span className="rounded-full border border-line bg-surface-chip px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                         {exp.status}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-xl font-bold text-white">
+                    <h3 className="mt-2 font-display text-xl font-bold text-ink">
                       {exp.company}
                       {exp.location ? (
-                        <span className="ml-2 font-mono text-xs font-normal text-zinc-400">
+                        <span className="ml-2 font-mono text-xs font-normal text-ink-muted">
                           ({exp.location})
                         </span>
                       ) : null}
                     </h3>
-                    <p className="mt-1 text-sm text-zinc-400">{exp.role}</p>
+                    <p className="mt-1 text-sm text-ink-muted">{exp.role}</p>
                   </button>
                 );
               })}
@@ -131,7 +131,7 @@ export function Experience() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -12 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#0b0c10] p-7 sm:p-10"
+                className="surface-card relative overflow-hidden rounded-3xl border border-line bg-surface p-7 sm:p-10"
               >
                 <div
                   aria-hidden="true"
@@ -139,45 +139,45 @@ export function Experience() {
                 />
 
                 <div className="relative space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 pb-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-subtle pb-6">
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-blue-400 uppercase">
+                      <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-accent uppercase">
                         <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{activeRole.role}</span>
                       </div>
-                      <h3 className="mt-2 font-display text-3xl font-bold text-white">
+                      <h3 className="mt-2 font-display text-3xl font-bold text-ink">
                         {activeRole.company}
                         {activeRole.location ? (
-                          <span className="ml-2.5 font-mono text-sm font-normal text-zinc-400">
+                          <span className="ml-2.5 font-mono text-sm font-normal text-ink-muted">
                             · {activeRole.location}
                           </span>
                         ) : null}
                       </h3>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/4 px-3.5 py-2 font-mono text-xs text-zinc-300">
-                      <Calendar className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-chip px-3.5 py-2 font-mono text-xs text-ink-secondary">
+                      <Calendar className="h-3.5 w-3.5 text-violet-accent" aria-hidden="true" />
                       <span>{activeRole.period}</span>
                     </div>
                   </div>
 
-                  <p className="text-base leading-relaxed text-zinc-300 sm:text-lg">
+                  <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
                     {activeRole.summary}
                   </p>
 
                   <div className="space-y-3">
-                    <h4 className="font-mono text-xs tracking-widest text-zinc-400 uppercase">
+                    <h4 className="font-mono text-xs tracking-widest text-ink-muted uppercase">
                       Key Engineering Focus
                     </h4>
                     <ul className="space-y-3">
                       {activeRole.highlights.map((bullet, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
+                          className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary sm:text-base"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                           />
                           <span>{bullet}</span>
                         </li>
@@ -186,14 +186,14 @@ export function Experience() {
                   </div>
 
                   <div className="pt-2">
-                    <h4 className="mb-3 font-mono text-xs tracking-widest text-zinc-400 uppercase">
+                    <h4 className="mb-3 font-mono text-xs tracking-widest text-ink-muted uppercase">
                       Technologies Applied
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {activeRole.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-lg border border-white/10 bg-[#121521] px-3 py-1.5 font-mono text-xs text-zinc-200"
+                          className="rounded-lg border border-line bg-surface-subtle px-3 py-1.5 font-mono text-xs text-ink-secondary"
                         >
                           {tech}
                         </span>
