@@ -148,7 +148,7 @@ export function Hero() {
             <span className="font-mono text-[11px] tracking-wider text-ink-faint uppercase">
               Focus
             </span>
-            <div className="relative h-6 flex-1 overflow-hidden">
+            <div className="relative flex h-6 flex-1 items-center overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={PERSONAL_INFO.dynamicRoles[roleIndex]}
@@ -237,28 +237,28 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Editorial Studio Portrait (theme-matched lighting & crisp white shirt) */}
+        {/* Right Editorial Studio Portrait (theme-matched lighting, glow & shirt contrast) */}
         <div
           data-hero-reveal
           className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"
         >
           <div className="relative flex w-full max-w-[380px] items-end justify-center sm:max-w-[440px] lg:max-w-[500px]">
-            {/* Ambient studio glow matching active color scheme */}
+            {/* Ambient studio glow tuned for dark neon contrast without muddying light mode */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[18%] -left-6 h-72 w-72 rounded-full bg-cyan-500/20 blur-[110px]"
+              className="show-in-dark pointer-events-none absolute top-[18%] -left-6 h-72 w-72 rounded-full bg-cyan-500/20 blur-[110px]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[22%] -right-6 h-72 w-72 rounded-full bg-violet-600/24 blur-[115px]"
+              className="show-in-dark pointer-events-none absolute top-[22%] -right-6 h-72 w-72 rounded-full bg-violet-600/24 blur-[115px]"
             />
 
-            {/* Seamless theme-aware white-shirt portrait blended naturally into active canvas */}
-            <div className="relative aspect-[3/4] w-full overflow-hidden [mask-image:radial-gradient(ellipse_74%_82%_at_50%_50%,black_44%,transparent_76%)]">
+            {/* Seamless theme-aware portrait blended naturally into active canvas */}
+            <div className="relative aspect-[3/4] w-full overflow-hidden [mask-image:radial-gradient(ellipse_76%_84%_at_50%_49%,black_48%,transparent_79%)]">
               <div className="show-in-dark h-full w-full">
                 <Image
-                  src="/images/puvinkumar-hero-portrait-dark.jpg"
-                  alt="Studio portrait of Puvinkumar S wearing a crisp white shirt against dark cyan and violet studio lighting"
+                  src="/images/puvinkumar-hero-portrait-dark-v2.jpg"
+                  alt="Studio portrait of Puvinkumar S with radiant studio lighting wearing a crisp white button-down shirt"
                   width={864}
                   height={1152}
                   loading="eager"
@@ -269,8 +269,8 @@ export function Hero() {
               </div>
               <div className="show-in-light h-full w-full">
                 <Image
-                  src="/images/puvinkumar-hero-portrait-light.jpg"
-                  alt="Editorial daylight studio portrait of Puvinkumar S wearing a crisp white shirt"
+                  src="/images/puvinkumar-hero-portrait-light-v2.jpg"
+                  alt="Editorial daylight studio portrait of Puvinkumar S with bright lighting wearing a deep navy button-down shirt"
                   width={864}
                   height={1152}
                   loading="eager"
