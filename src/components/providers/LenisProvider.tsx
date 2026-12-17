@@ -36,10 +36,11 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 0.72,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;
@@ -62,7 +63,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
   const scrollTo = (target: string | number | HTMLElement) => {
     if (lenisRef.current && !reducedMotion) {
-      lenisRef.current.scrollTo(target, { offset: -24 });
+      lenisRef.current.scrollTo(target, { offset: -88, duration: 0.85 });
       return;
     }
 
